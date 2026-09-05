@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal PESD 2 - Sistema Modular</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f1f5f9;
+    color:#172033;
+}
+
+header{
+    background:linear-gradient(135deg,#075985,#0ea5e9);
+    color:white;
+    padding:22px;
+    text-align:center;
+}
+
+header h1{font-size:27px}
+header p{margin-top:6px;opacity:.9}
+
+.login-container{
+    min-height:calc(100vh - 110px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.login-box{
+    width:100%;
+    max-width:430px;
+    background:white;
+    padding:32px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.logo{
+    width:75px;
+    height:75px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    background:#075985;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+h2{text-align:center;margin-bottom:22px}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin:14px 0 7px;
+}
+
+input,select{
+    width:100%;
+    padding:13px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:15px;
+}
+
+button{
+    border:0;
+    border-radius:10px;
+    padding:12px 17px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-primary{
+    width:100%;
+    margin-top:20px;
+    background:#075985;
+    color:white;
+}
+
+.btn-primary:hover{background:#0c4a6e}
+
+.btn{
+    background:#e2e8f0;
+    color:#172033;
+    margin:4px;
+}
+
+.btn-success{background:#16a34a;color:white}
+.btn-danger{background:#dc2626;color:white}
+.btn-warning{background:#f59e0b;color:white}
+
+.dashboard{display:none}
+
+.topbar{
+    background:#075985;
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.topbar h2{text-align:left;margin:0}
+
+.layout{
+    display:flex;
+    min-height:calc(100vh - 70px);
+}
+
+.sidebar{
+    width:245px;
+    background:#0f172a;
+    color:white;
+    padding:18px;
+}
+
+.sidebar button{
+    width:100%;
+    text-align:left;
+    margin:5px 0;
+    background:transparent;
+    color:white;
+}
+
+.sidebar button:hover{background:#1e293b}
+
+.content{
+    flex:1;
+    padding:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+}
+
+.stat{
+    background:linear-gradient(135deg,#075985,#0ea5e9);
+    color:white;
+    padding:20px;
+    border-radius:15px;
+}
+
+.stat strong{
+    display:block;
+    font-size:30px;
+    margin-top:8px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td{
+    padding:11px;
+    border-bottom:1px solid #e2e8f0;
+    text-align:left;
+}
+
+th{
+    background:#e0f2fe;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.aprovado{background:#dcfce7;color:#166534}
+.reprovado{background:#fee2e2;color:#991b1b}
+.pendente{background:#fef3c7;color:#92400e}
+
+.page{display:none}
+.page.active{display:block}
+
+.msg{
+    margin-top:12px;
+    padding:10px;
+    border-radius:8px;
+    background:#fee2e2;
+    color:#991b1b;
+    display:none;
+}
+
+@media(max-width:750px){
+    .layout{display:block}
+    .sidebar{width:100%}
+    .content{padding:15px}
+    table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 PORTAL PESD 2</h1>
+    <p>Sistema Modular — Escola Secundária Geral de Guara-Guara</p>
+</header>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login-container">
+
+    <div class="login-box">
+
+        <div class="logo">P2</div>
+
+        <h2>Acesso ao Portal</h2>
+
+        <label>Tipo de utilizador</label>
+
+        <select id="tipoLogin">
+            <option value="direcao">Direção</option>
+            <option value="tutor">Tutor</option>
+            <option value="estudante">Estudante</option>
+        </select>
+
+        <label>Utilizador</label>
+        <input id="loginUser" placeholder="Digite o utilizador">
+
+        <label>Código de acesso</label>
+        <input id="loginPassword" type="password" placeholder="Digite o código">
+
+        <button class="btn-primary" onclick="entrar()">🔐 Entrar</button>
+
+        <div id="loginMsg" class="msg"></div>
+
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard">
+
+    <div class="topbar">
+        <h2>🎓 Portal PESD 2</h2>
+        <div>
+            <span id="nomeUtilizador"></span>
+            <button class="btn" onclick="sair()">Sair</button>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <button onclick="mostrar('inicio')">🏠 Início</button>
+
+            <button id="menuEstudantes"
+                    onclick="mostrar('estudantes')">
+                👨‍🎓 Estudantes
+            </button>
+
+            <button id="menuTutores"
+                    onclick="mostrar('tutores')">
+                👨‍🏫 Tutores
+            </button>
+
+            <button id="menuAtribuicoes"
+                    onclick="mostrar('atribuicoes')">
+                🔗 Atribuições
+            </button>
+
+            <button onclick="mostrar('notas')">
+                📝 Notas
+            </button>
+
+            <button onclick="mostrar('boletim')">
+                📊 Boletim
+            </button>
+
+            <button id="menuPauta"
+                    onclick="mostrar('pauta')">
+                📋 Pauta geral
+            </button>
+
+            <button onclick="mostrar('conta')">
+                🔐 Alterar código
+            </button>
+
+        </aside>
+
+        <main class="content">
+
+            <!-- INÍCIO -->
+            <section id="inicio" class="page active">
+
+                <div class="card">
+                    <h2>Bem-vindo ao Portal PESD 2</h2>
+                    <p>
+                        Sistema modular da Escola Secundária Geral de
+                        Guara-Guara.
+                    </p>
+                </div>
+
+                <div class="cards">
+
+                    <div class="stat">
+                        Estudantes
+                        <strong id="totalEstudantes">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        Tutores
+                        <strong id="totalTutores">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        Módulos
+                        <strong>9</strong>
+                    </div>
+
+                    <div class="stat">
+                        Nota mínima
+                        <strong>10</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ESTUDANTES -->
+            <section id="estudantes" class="page">
+
+                <div class="card">
+
+                    <h2>👨‍🎓 Cadastro de estudantes</h2>
+
+                    <button class="btn-success"
+                            onclick="novoEstudante()">
+                        + Novo estudante
+                    </button>
+
+                    <div id="formEstudante"></div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Turma</th>
+                                <th>Centro</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaEstudantes"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- TUTORES -->
+            <section id="tutores" class="page">
+
+                <div class="card">
+
+                    <h2>👨‍🏫 Cadastro de tutores</h2>
+
+                    <button class="btn-success"
+                            onclick="novoTutor()">
+                        + Novo tutor
+                    </button>
+
+                    <div id="formTutor"></div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Área</th>
+                                <th>Utilizador</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaTutores"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- ATRIBUIÇÕES -->
+            <section id="atribuicoes" class="page">
+
+                <div class="card">
+
+                    <h2>🔗 Atribuição de estudantes aos tutores</h2>
+
+                    <div id="formAtribuicao"></div>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Estudante</th>
+                                <th>Tutor</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaAtribuicoes"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- NOTAS -->
+            <section id="notas" class="page">
+
+                <div class="card">
+
+                    <h2>📝 Lançamento de notas</h2>
+
+                    <div id="areaNotas"></div>
+
+                </div>
+
+            </section>
+
+            <!-- BOLETIM -->
+            <section id="boletim" class="page">
+
+                <div class="card">
+
+                    <h2>📊 Boletim do estudante</h2>
+
+                    <div id="areaBoletim"></div>
+
+                </div>
+
+            </section>
+
+            <!-- PAUTA -->
+            <section id="pauta" class="page">
+
+                <div class="card">
+
+                    <h2>📋 Pauta geral</h2>
+
+                    <div style="overflow:auto">
+
+                        <table>
+
+                            <thead id="cabecalhoPauta"></thead>
+
+                            <tbody id="corpoPauta"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CONTA -->
+            <section id="conta" class="page">
+
+                <div class="card">
+
+                    <h2>🔐 Alterar código de acesso</h2>
+
+                    <label>Novo código</label>
+                    <input id="novoCodigo"
+                           type="password"
+                           placeholder="Digite o novo código">
+
+                    <label>Confirmar código</label>
+                    <input id="confirmarCodigo"
+                           type="password"
+                           placeholder="Repita o novo código">
+
+                    <button class="btn-success"
+                            onclick="alterarCodigo()">
+                        Alterar código
+                    </button>
+
+                    <p id="msgCodigo"
+                       style="margin-top:15px"></p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+
+<script>
+
+/* ===============================
+   CONFIGURAÇÃO
+================================ */
+
+const MODULOS = [
+    "Módulo 1",
+    "Módulo 2",
+    "Módulo 3",
+    "Módulo 4",
+    "Módulo 5",
+    "Módulo 6",
+    "Módulo 7",
+    "Módulo 8",
+    "Módulo 9"
+];
+
+const NOTA_MINIMA = 10;
+
+
+/* ===============================
+   DADOS INICIAIS
+================================ */
+
+const estudanteInicial = {
+    id:"PESD001",
+    nome:"João Manuel",
+    turma:"PESD 2",
+    centro:"Guara-Guara",
+    user:"estudante",
+    password:"1234",
+    notas:[14,12,15,null,null,null,null,null,null]
+};
+
+const tutorInicial = {
+    id:"T001",
+    nome:"Tutor PESD 2",
+    area:"Matemática",
+    turma:"PESD 2",
+    centro:"Guara-Guara",
+    user:"tutor",
+    password:"1234",
+    estudantes:["PESD001"]
+};
+
+const direcaoInicial = {
+    id:"DIR001",
+    nome:"Direção",
+    user:"direcao",
+    password:"1234"
+};
+
+
+/* ===============================
+   LOCAL STORAGE
+================================ */
+
+function carregar(chave,padrao){
+
+    try{
+
+        const valor=localStorage.getItem(chave);
+
+        if(!valor)
+            return JSON.parse(JSON.stringify(padrao));
+
+        return JSON.parse(valor);
+
+    }catch(e){
+
+        return JSON.parse(JSON.stringify(padrao));
+
+    }
+
+}
+
+function guardar(){
+
+    localStorage.setItem(
+        "PESD_ESTUDANTES",
+        JSON.stringify(estudantes)
+    );
+
+    localStorage.setItem(
+        "PESD_TUTORES",
+        JSON.stringify(tutores)
+    );
+
+    localStorage.setItem(
+        "PESD_DIRECAO",
+        JSON.stringify(direcao)
+    );
+
+}
+
+
+/* ===============================
+   VARIÁVEIS
+================================ */
+
+let estudantes=carregar(
+    "PESD_ESTUDANTES",
+    [estudanteInicial]
+);
+
+let tutores=carregar(
+    "PESD_TUTORES",
+    [tutorInicial]
+);
+
+let direcao=carregar(
+    "PESD_DIRECAO",
+    direcaoInicial
+);
+
+let tipoAtual="";
+let utilizadorAtual=null;
+
+
+/* ===============================
+   LOGIN
+================================ */
+
+function entrar(){
+
+    const tipo=document.getElementById("tipoLogin").value;
+
+    const user=document
+        .getElementById("loginUser")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const password=document
+        .getElementById("loginPassword")
+        .value;
+
+    let conta=null;
+
+    if(tipo==="direcao"){
+
+        if(
+            direcao.user===user &&
+            direcao.password===password
+        )
+            conta=direcao;
+
+    }
+
+    if(tipo==="tutor"){
+
+        conta=tutores.find(t =>
+            t.user.toLowerCase()===user &&
+            t.password===password
+        );
+
+    }
+
+    if(tipo==="estudante"){
+
+        conta=estudantes.find(e =>
+            e.user.toLowerCase()===user &&
+            e.password===password
+        );
+
+    }
+
+    if(!conta){
+
+        const msg=document.getElementById("loginMsg");
+
+        msg.innerText=
+            "Utilizador ou código de acesso incorreto.";
+
+        msg.style.display="block";
+
+        return;
+
+    }
+
+    tipoAtual=tipo;
+    utilizadorAtual=conta;
+
+    document.getElementById("loginScreen")
+        .style.display="none";
+
+    document.getElementById("dashboard")
+        .style.display="block";
+
+    document.getElementById("nomeUtilizador")
+        .innerText=conta.nome;
+
+    configurarPermissoes();
+    atualizarTudo();
+
+}
+
+
+/* ===============================
+   PERMISSÕES
+================================ */
+
+function configurarPermissoes(){
+
+    document.getElementById("menuEstudantes")
+        .style.display=
+        tipoAtual==="direcao" ? "block":"none";
+
+    document.getElementById("menuTutores")
+        .style.display=
+        tipoAtual==="direcao" ? "block":"none";
+
+    document.getElementById("menuAtribuicoes")
+        .style.display=
+        tipoAtual==="direcao" ? "block":"none";
+
+    document.getElementById("menuPauta")
+        .style.display=
+        tipoAtual!=="estudante" ? "block":"none";
+
+}
+
+
+/* ===============================
+   NAVEGAÇÃO
+================================ */
+
+function mostrar(id){
+
+    if(
+        id==="estudantes" ||
+        id==="tutores" ||
+        id==="atribuicoes"
+    ){
+
+        if(tipoAtual!=="direcao"){
+            alert("Acesso reservado à Direção.");
+            return;
+        }
+
+    }
+
+    if(id==="notas" && tipoAtual==="estudante"){
+
+        alert("O estudante pode consultar o boletim.");
+        return;
+
+    }
+
+    document.querySelectorAll(".page")
+        .forEach(p=>p.classList.remove("active"));
+
+    document.getElementById(id)
+        .classList.add("active");
+
+    atualizarTudo();
+
+}
+
+
+/* ===============================
+   ESTUDANTES
+================================ */
+
+function novoEstudante(){
+
+    if(tipoAtual!=="direcao") return;
+
+    document.getElementById("formEstudante").innerHTML=`
+
+        <div class="card">
+
+            <label>Nome completo</label>
+            <input id="eNome">
+
+            <label>ID do estudante</label>
+            <input id="eId">
+
+            <label>Turma</label>
+            <input id="eTurma" value="PESD 2">
+
+            <label>Centro</label>
+            <input id="eCentro" value="Guara-Guara">
+
+            <label>Utilizador</label>
+            <input id="eUser">
+
+            <label>Código inicial</label>
+            <input id="ePass" value="1234">
+
+            <button class="btn-success"
+                    onclick="guardarEstudante()">
+                Guardar estudante
+            </button>
+
+        </div>
+    `;
+
+}
+
+
+function guardarEstudante(){
+
+    const novo={
+
+        id:document.getElementById("eId").value.trim(),
+
+        nome:document.getElementById("eNome").value.trim(),
+
+        turma:document.getElementById("eTurma").value.trim(),
+
+        centro:document.getElementById("eCentro").value.trim(),
+
+        user:document.getElementById("eUser").value.trim(),
+
+        password:document.getElementById("ePass").value,
+
+        notas:Array(9).fill(null)
+
+    };
+
+    if(!novo.id || !novo.nome || !novo.user){
+
+        alert("Preencha os campos obrigatórios.");
+
+        return;
+
+    }
+
+    estudantes.push(novo);
+
+    guardar();
+
+    document.getElementById("formEstudante").innerHTML="";
+
+    atualizarTudo();
+
+    alert("Estudante cadastrado com sucesso.");
+
+}
+
+
+/* ===============================
+   TUTORES
+================================ */
+
+function novoTutor(){
+
+    if(tipoAtual!=="direcao") return;
+
+    document.getElementById("formTutor").innerHTML=`
+
+        <div class="card">
+
+            <label>Nome completo</label>
+            <input id="tNome">
+
+            <label>ID do tutor</label>
+            <input id="tId">
+
+            <label>Área / disciplina</label>
+            <input id="tArea">
+
+            <label>Utilizador</label>
+            <input id="tUser">
+
+            <label>Código inicial</label>
+            <input id="tPass" value="1234">
+
+            <button class="btn-success"
+                    onclick="guardarTutor()">
+                Guardar tutor
+            </button>
+
+        </div>
+    `;
+
+}
+
+
+function guardarTutor(){
+
+    const novo={
+
+        id:document.getElementById("tId").value.trim(),
+
+        nome:document.getElementById("tNome").value.trim(),
+
+        area:document.getElementById("tArea").value.trim(),
+
+        turma:"PESD 2",
+
+        centro:"Guara-Guara",
+
+        user:document.getElementById("tUser").value.trim(),
+
+        password:document.getElementById("tPass").value,
+
+        estudantes:[]
+
+    };
+
+    if(!novo.id || !novo.nome || !novo.user){
+
+        alert("Preencha os campos obrigatórios.");
+
+        return;
+
+    }
+
+    tutores.push(novo);
+
+    guardar();
+
+    document.getElementById("formTutor").innerHTML="";
+
+    atualizarTudo();
+
+    alert("Tutor cadastrado com sucesso.");
+
+}
+
+
+/* ===============================
+   ATRIBUIÇÕES
+================================ */
+
+function atualizarAtribuicoes(){
+
+    if(tipoAtual!=="direcao") return;
+
+    let html=`
+
+        <label>Estudante</label>
+
+        <select id="selEstudante">
+
+            ${estudantes.map(e=>`
+                <option value="${e.id}">
+                    ${e.nome}
+                </option>
+            `).join("")}
+
+        </select>
+
+        <label>Tutor</label>
+
+        <select id="selTutor">
+
+            ${tutores.map(t=>`
+                <option value="${t.id}">
+                    ${t.nome}
+                </option>
+            `).join("")}
+
+        </select>
+
+        <button class="btn-success"
+                onclick="atribuir()">
+            Atribuir
+        </button>
+    `;
+
+    document.getElementById("formAtribuicao")
+        .innerHTML=html;
+
+    let linhas="";
+
+    tutores.forEach(t=>{
+
+        t.estudantes.forEach(id=>{
+
+            const e=estudantes.find(x=>x.id===id);
+
+            if(e){
+
+                linhas+=`
+                    <tr>
+                        <td>${e.nome}</td>
+                        <td>${t.nome}</td>
+                    </tr>
+                `;
+
+            }
+
+        });
+
+    });
+
+    document.getElementById("listaAtribuicoes")
+        .innerHTML=linhas;
+
+}
+
+
+function atribuir(){
+
+    const estudanteId=
+        document.getElementById("selEstudante").value;
+
+    const tutorId=
+        document.getElementById("selTutor").value;
+
+    tutores.forEach(t=>{
+
+        t.estudantes=
+            t.estudantes.filter(id=>id!==estudanteId);
+
+    });
+
+    const tutor=
+        tutores.find(t=>t.id===tutorId);
+
+    tutor.estudantes.push(estudanteId);
+
+    guardar();
+
+    atualizarAtribuicoes();
+
+    alert("Estudante atribuído ao tutor.");
+
+}
+
+
+/* ===============================
+   NOTAS
+================================ */
+
+function atualizarNotas(){
+
+    let lista=[];
+
+    if(tipoAtual==="direcao"){
+
+        lista=estudantes;
+
+    }else if(tipoAtual==="tutor"){
+
+        lista=estudantes.filter(e =>
+            utilizadorAtual.estudantes
+                .includes(e.id)
+        );
+
+    }else{
+
+        lista=[];
+
+    }
+
+    if(tipoAtual==="estudante"){
+
+        document.getElementById("areaNotas")
+            .innerHTML=
+            "<p>O lançamento de notas é feito pela Direção ou Tutor.</p>";
+
+        return;
+
+    }
+
+    let html="";
+
+    lista.forEach(e=>{
+
+        html+=`
+
+            <div class="card">
+
+                <h3>${e.nome}</h3>
+
+                <div style="overflow:auto">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Módulo</th>
+                            <th>Nota</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    ${MODULOS.map((m,i)=>`
+
+                        <tr>
+
+                            <td>${m}</td>
+
+                            <td>
+
+                                <input
+                                    type="number"
+                                    min="0"
+                                    max="20"
+                                    value="${e.notas[i] ?? ""}"
+                                    onchange="alterarNota('${e.id}',${i},this.value)"
+                                >
+
+                            </td>
+
+                        </tr>
+
+                    `).join("")}
+
+                    </tbody>
+
+                </table>
+
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    document.getElementById("areaNotas")
+        .innerHTML=
+        html || "<p>Nenhum estudante disponível.</p>";
+
+}
+
+
+function alterarNota(id,indice,valor){
+
+    const nota=
+        valor==="" ? null : Number(valor);
+
+    if(
+        nota!==null &&
+        (nota<0 || nota>20)
+    ){
+
+        alert("A nota deve estar entre 0 e 20.");
+
+        atualizarNotas();
+
+        return;
+
+    }
+
+    const e=
+        estudantes.find(x=>x.id===id);
+
+    if(!e) return;
+
+    e.notas[indice]=nota;
+
+    guardar();
+
+    atualizarBoletim();
+    atualizarPauta();
+
+}
+
+
+/* ===============================
+   BOLETIM
+================================ */
+
+function atualizarBoletim(){
+
+    let lista=[];
+
+    if(tipoAtual==="estudante"){
+
+        lista=[utilizadorAtual];
+
+    }else{
+
+        lista=estudantes;
+
+    }
+
+    let html="";
+
+    lista.forEach(e=>{
+
+        const validas=e.notas
+            .filter(n=>typeof n==="number");
+
+        const media=validas.length
+            ? validas.reduce((a,b)=>a+b,0)/validas.length
+            : 0;
+
+        html+=`
+
+        <div class="card">
+
+            <h3>${e.nome}</h3>
+
+            <p><b>ID:</b> ${e.id}</p>
+            <p><b>Turma:</b> ${e.turma}</p>
+            <p><b>Centro:</b> ${e.centro}</p>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Módulo</th>
+                        <th>Nota</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    ${MODULOS.map((m,i)=>{
+
+                        const n=e.notas[i];
+
+                        let situacao="Pendente";
+                        let classe="pendente";
+
+                        if(n!==null){
+
+                            if(n>=NOTA_MINIMA){
+
+                                situacao="Aprovado";
+                                classe="aprovado";
+
+                            }else{
+
+                                situacao="Reprovado";
+                                classe="reprovado";
+
+                            }
+
+                        }
+
+                        return `
+                            <tr>
+                                <td>${m}</td>
+                                <td>${n ?? "-"}</td>
+                                <td>
+                                    <span class="badge ${classe}">
+                                        ${situacao}
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+
+                    }).join("")}
+
+                </tbody>
+
+            </table>
+
+            <br>
+
+            <h3>
+                Média: ${media.toFixed(2)}
+            </h3>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("areaBoletim")
+        .innerHTML=html;
+
+}
+
+
+/* ===============================
+   PAUTA
+================================ */
+
+function atualizarPauta(){
+
+    if(tipoAtual==="estudante") return;
+
+    let cabecalho=`
+        <tr>
+            <th>Estudante</th>
+    `;
+
+    MODULOS.forEach(m=>{
+        cabecalho+=`<th>${m}</th>`;
+    });
+
+    cabecalho+=`
+        <th>Média</th>
+        </tr>
+    `;
+
+    document.getElementById("cabecalhoPauta")
+        .innerHTML=cabecalho;
+
+    let corpo="";
+
+    estudantes.forEach(e=>{
+
+        const validas=e.notas
+            .filter(n=>typeof n==="number");
+
+        const media=validas.length
+            ? validas.reduce((a,b)=>a+b,0)/validas.length
+            : 0;
+
+        corpo+=`<tr><td>${e.nome}</td>`;
+
+        e.notas.forEach(n=>{
+
+            corpo+=`
+                <td>${n ?? "-"}</td>
+            `;
+
+        });
+
+        corpo+=`
+            <td><b>${media.toFixed(2)}</b></td>
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("corpoPauta")
+        .innerHTML=corpo;
+
+}
+
+
+/* ===============================
+   LISTAS
+================================ */
+
+function atualizarEstudantes(){
+
+    if(tipoAtual!=="direcao") return;
+
+    document.getElementById("listaEstudantes")
+        .innerHTML=
+
+        estudantes.map(e=>`
+
+            <tr>
+
+                <td>${e.id}</td>
+
+                <td>${e.nome}</td>
+
+                <td>${e.turma}</td>
+
+                <td>${e.centro}</td>
+
+                <td>
+
+                    <button class="btn-danger"
+                            onclick="eliminarEstudante('${e.id}')">
+                        Eliminar
+                    </button>
+
+                    <button class="btn-warning"
+                            onclick="resetarEstudante('${e.id}')">
+                        Resetar código
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `).join("");
+
+}
+
+
+function atualizarTutores(){
+
+    if(tipoAtual!=="direcao") return;
+
+    document.getElementById("listaTutores")
+        .innerHTML=
+
+        tutores.map(t=>`
+
+            <tr>
+
+                <td>${t.id}</td>
+
+                <td>${t.nome}</td>
+
+                <td>${t.area}</td>
+
+                <td>${t.user}</td>
+
+                <td>
+
+                    <button class="btn-danger"
+                            onclick="eliminarTutor('${t.id}')">
+                        Eliminar
+                    </button>
+
+                    <button class="btn-warning"
+                            onclick="resetarTutor('${t.id}')">
+                        Resetar código
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `).join("");
+
+}
+
+
+/* ===============================
+   ELIMINAR
+================================ */
+
+function eliminarEstudante(id){
+
+    if(!confirm("Eliminar este estudante?"))
+        return;
+
+    estudantes=
+        estudantes.filter(e=>e.id!==id);
+
+    tutores.forEach(t=>{
+        t.estudantes=
+            t.estudantes.filter(x=>x!==id);
+    });
+
+    guardar();
+
+    atualizarTudo();
+
+}
+
+
+function eliminarTutor(id){
+
+    if(!confirm("Eliminar este tutor?"))
+        return;
+
+    tutores=
+        tutores.filter(t=>t.id!==id);
+
+    guardar();
+
+    atualizarTudo();
+
+}
+
+
+/* ===============================
+   RESETAR CÓDIGOS
+================================ */
+
+function resetarEstudante(id){
+
+    const e=
+        estudantes.find(x=>x.id===id);
+
+    if(!e) return;
+
+    e.password="1234";
+
+    guardar();
+
+    alert(
+        "Código do estudante resetado para 1234."
+    );
+
+}
+
+
+function resetarTutor(id){
+
+    const t=
+        tutores.find(x=>x.id===id);
+
+    if(!t) return;
+
+    t.password="1234";
+
+    guardar();
+
+    alert(
+        "Código do tutor resetado para 1234."
+    );
+
+}
+
+
+/* ===============================
+   ALTERAR PRÓPRIO CÓDIGO
+================================ */
+
+function alterarCodigo(){
+
+    const novo=
+        document.getElementById("novoCodigo")
+        .value;
+
+    const confirmar=
+        document.getElementById("confirmarCodigo")
+        .value;
+
+    if(!novo){
+
+        alert("Digite o novo código.");
+
+        return;
+
+    }
+
+    if(novo!==confirmar){
+
+        alert("Os códigos não coincidem.");
+
+        return;
+
+    }
+
+    if(tipoAtual==="direcao"){
+
+        direcao.password=novo;
+
+    }else{
+
+        utilizadorAtual.password=novo;
+
+    }
+
+    guardar();
+
+    document.getElementById("msgCodigo")
+        .innerText=
+        "Código alterado com sucesso.";
+
+    document.getElementById("novoCodigo").value="";
+    document.getElementById("confirmarCodigo").value="";
+
+}
+
+
+/* ===============================
+   ATUALIZAR TUDO
+================================ */
+
+function atualizarTudo(){
+
+    document.getElementById("totalEstudantes")
+        .innerText=estudantes.length;
+
+    document.getElementById("totalTutores")
+        .innerText=tutores.length;
+
+    atualizarEstudantes();
+    atualizarTutores();
+    atualizarAtribuicoes();
+    atualizarNotas();
+    atualizarBoletim();
+    atualizarPauta();
+
+}
+
+
+/* ===============================
+   SAIR
+================================ */
+
+function sair(){
+
+    tipoAtual="";
+    utilizadorAtual=null;
+
+    document.getElementById("dashboard")
+        .style.display="none";
+
+    document.getElementById("loginScreen")
+        .style.display="flex";
+
+    document.getElementById("loginUser")
+        .value="";
+
+    document.getElementById("loginPassword")
+        .value="";
+
+}
+
+
+/* ===============================
+   INÍCIO
+================================ */
+
+guardar();
+
+</script>
+
+</body>
+</html>
