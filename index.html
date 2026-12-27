@@ -527,7 +527,7 @@ function exportCSV(){
    const vals=subjects.map(sub=>studentSubjectAverage(st.id,sub.id));
    const assessed=vals.filter(v=>v!==null);
    const global=average(assessed);
-   lines.push([st.code,st.name,st.className,...vals.map(v=>v===null?'':v.toFixed(1)),assessed.length,global===null?'0.0':global.toFixed(1),global===null?'Sem avaliação':global>=10?'Aprovado':'Reprovado']);
+   lines.push([st.code,st.name,st.className,...vals.map(v=>v===null?'':String(Math.round(v))),assessed.length,global===null?'0':String(Math.round(global)),global===null?'Sem avaliação':global>=10?'Aprovado':'Reprovado']);
  });
  const csv='\\ufeff'+lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
