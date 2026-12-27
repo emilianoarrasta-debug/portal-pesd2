@@ -386,7 +386,7 @@ function renderReport(){
    const allAverages=db.subjects.map(sub=>({subject:sub,value:studentSubjectAverage(st.id,sub.id)}));
    const assessed=allAverages.filter(x=>x.value!==null);
    const global=average(assessed.map(x=>x.value));
-   const subjectCells=subjects.map(sub=>{const value=studentSubjectAverage(st.id,sub.id);return `<td>${value===null?'—':`<b>${value.toFixed(1)}</b>`}</td>`}).join('');
+   const subjectCells=subjects.map(sub=>{const value=studentSubjectAverage(st.id,sub.id);return `<td>${value===null?'—':`<b>${String(Math.round(value))}</b>`}</td>`}).join('');
    const status=global===null?'<span class="pill neutral">Sem avaliação</span>':`<span class="pill ${global>=10?'pass':'fail'}">${global>=10?'Aprovado':'Reprovado'}</span>`;
    return `<tr><td>${esc(st.code)}</td><td>${esc(st.name)}</td><td>${esc(st.className)}</td>${subjectCells}<td>${assessed.length}</td><td><b>${global===null?'0':String(Math.round(global))}</b></td><td>${status}</td></tr>`;
  }).join(''):`<tr><td colspan="${subjects.length+6}" class="empty">Sem estudantes para apresentar.</td></tr>`;
