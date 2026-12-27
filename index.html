@@ -254,6 +254,8 @@ async function continueAfterAuthentication(authUser){
   applyPermissions();
   navigate(currentUser.role==='Estudante'?'boletim':'dashboard');
  }catch(err){
+  console.error('ERRO COMPLETO AO ENTRAR NO PORTAL:',err);
+  console.error('LOCALIZAÇÃO DO ERRO:',err?.stack);
   await supabaseClient.auth.signOut();
   currentUser=null;currentAuthUser=null;
   $('app').style.display='none';$('passwordScreen').style.display='none';$('loginScreen').style.display='grid';
