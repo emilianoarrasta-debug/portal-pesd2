@@ -1,13 +1,15 @@
+
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/portal-pesd2/",
   "name": "Portal Escolar PESD 2",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "PESD 2",
-  "start_url": "/",
-  "theme_color": "#123b63",
   "description": "Sistema Modular de Ensino Secundário a Distância",
-  "id": "portal-pesd2"
+  "start_url": "/portal-pesd2/",
+  "scope": "/portal-pesd2/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#123b63",
+  "lang": "pt",
+  "dir": "ltr"
 }
