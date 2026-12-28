@@ -707,4 +707,17 @@ renderAll();
 // Restaurar uma sessão Supabase existente, se houver.
 (async()=>{if(!window.supabase){showError('Não foi possível carregar a biblioteca Supabase. Verifique a ligação à Internet e actualize a página.');return;}const {data,error}=await supabaseClient.auth.getSession();if(error){showError('Não foi possível verificar a sessão: '+error.message);return;}if(data.session){await continueAfterAuthentication(data.session.user);}})();
 </script>
+ <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(registration => {
+        console.log('PESD 2 Service Worker activo:', registration.scope);
+      })
+      .catch(error => {
+        console.error('Erro no Service Worker:', error);
+      });
+  });
+}
+</script>
 </body></html>
