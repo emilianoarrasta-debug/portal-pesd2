@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portal Escolar PESD 2 — Sistema Modular | Fase 11</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--navy:#102b46;--blue:#1769aa;--cyan:#17a2b8;--bg:#f3f6fa;--ink:#1d2939;--muted:#667085;--line:#dce3eb;--green:#16845b;--red:#c0392b;--gold:#d18b13}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink)}
@@ -31,6 +32,20 @@ label{display:block;font-weight:600;font-size:12px;margin:11px 0 5px;color:#3440
 @media(max-width:900px){.sidebar{width:68px;padding:14px 7px}.logo{padding:5px 7px 18px}.logo>div:last-child,.nav-title,.nav button span{display:none}.nav button{justify-content:center;font-size:18px;padding:12px 4px}.main{margin-left:68px}.cards{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.content{padding:15px}.topbar{padding:0 14px}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.grid-form{grid-template-columns:1fr}.full{grid-column:auto}.module-grid{grid-template-columns:1fr}.userbox #userRole{display:none}}
 @media print{.sidebar,.topbar,.no-print,.pagehead button{display:none!important}.main{margin:0}.content{padding:0}.panel{border:0}.print-only{display:block!important}body{background:#fff}}
+@media print{
+ body.print-boletim *{visibility:hidden!important}
+ body.print-boletim #page-boletim,
+ body.print-boletim #page-boletim #boletimContent,
+ body.print-boletim #page-boletim #boletimContent *{visibility:visible!important}
+ body.print-boletim #page-boletim{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important}
+ body.print-boletim #boletimContent{position:relative!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+ body.print-boletim .table-wrap{overflow:visible!important}
+ body.print-boletim table{width:100%!important;border-collapse:collapse!important;font-size:9pt!important}
+ body.print-boletim th,body.print-boletim td{border:1px solid #777!important;padding:6px 5px!important;color:#111!important}
+ body.print-boletim thead{display:table-header-group}
+ body.print-boletim tr{break-inside:avoid;page-break-inside:avoid}
+ @page{size:A4 portrait;margin:14mm}
+}
 </style>
 </head>
 <body>
@@ -83,7 +98,6 @@ label{display:block;font-weight:600;font-size:12px;margin:11px 0 5px;color:#3440
  <main class="main">
   <header class="topbar"><strong id="topTitle">Painel inicial</strong><div class="userbox"><span id="userName"></span><span id="userRole"></span><button class="secondary small" id="logoutBtn">Sair</button></div></header>
   <div class="content">
-   <div class="notice"><b>Ligação Supabase — Fase 11:</b> gestão de tutores e estudantes, atribuição de disciplinas, notas, boletins e redefinição administrativa de palavras-passe.</div>
    <section id="page-dashboard" class="page">
     <div class="pagehead"><div><h2>Painel de controlo</h2><p>Resumo geral da gestão escolar PESD 2.</p></div><span class="pill neutral" id="schoolYearLabel"></span></div>
     <div class="cards">
@@ -97,6 +111,13 @@ label{display:block;font-weight:600;font-size:12px;margin:11px 0 5px;color:#3440
    </section>
    <section id="page-students" class="page hidden">
     <div class="pagehead"><div><h2>Gestão de estudantes</h2><p>Cadastro, consulta e actualização dos dados dos estudantes.</p></div><button class="no-print" onclick="openStudentForm()">+ Novo estudante</button></div>
+    <div class="panel no-print">
+     <h3>Importação de estudantes por Excel</h3>
+     <p class="muted">Seleccione o modelo oficial preenchido. O sistema identifica estudantes pelo Código/Nº de processo, actualiza os existentes e preserva as contas e notas já associadas.</p>
+     <div class="toolbar"><input type="file" id="studentsExcelFile" accept=".xlsx,.xls" style="max-width:360px"><button type="button" class="secondary" id="previewStudentsExcelBtn" onclick="previewStudentsExcel()">Validar ficheiro</button><button type="button" id="importStudentsExcelBtn" class="success" onclick="importStudentsExcel()" disabled>Importar estudantes</button></div>
+     <div id="studentsExcelStatus" class="notice" role="status" aria-live="polite">Escolha o ficheiro Excel para começar. A importação não apaga estudantes que não estejam no ficheiro.</div>
+     <div id="studentsExcelPreview" class="table-wrap"></div>
+    </div>
     <div class="panel"><div class="toolbar"><input id="studentSearch" placeholder="Pesquisar nome, código ou turma..." oninput="renderStudents()"><select id="studentClassFilter" onchange="renderStudents()"><option value="">Todas as turmas</option></select></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Nome completo</th><th>Área</th><th>Grupo</th><th>Turma</th><th>Contacto</th><th>Estado</th><th class="no-print">Acções</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div>
     <div id="studentFormPanel" class="panel hidden"><h3 id="studentFormTitle">Novo estudante</h3><form id="studentForm"><input type="hidden" id="studentId"><div class="grid-form"><div><label>Código / Nº de processo *</label><input id="studentCode" required></div><div><label>Nome completo *</label><input id="studentName" required></div><div><label>Área *</label><select id="studentArea" required><option value="">Seleccione a área...</option><option value="Letras">Letras</option><option value="Ciências">Ciências</option></select></div><div><label>Grupo *</label><select id="studentGroup" required disabled><option value="">Seleccione primeiro a área...</option></select></div><div><label>Turma</label><input id="studentClass" placeholder="Ex.: 10ª A01"></div><div><label>Sexo</label><select id="studentSex"><option value="">Não indicado</option><option>Masculino</option><option>Feminino</option></select></div><div><label>Contacto</label><input id="studentPhone" type="tel"></div><div><label>Data de nascimento</label><input id="studentBirthDate" type="date"></div><div><label>Ano de matrícula *</label><input id="studentEnrollmentYear" type="number" min="2000" max="2100" required></div><div><label>Estado</label><select id="studentStatus"><option>Activo</option><option>Desistente</option><option>Transferido</option></select></div></div><div id="studentCurriculumPreview" class="notice" style="margin-top:14px"><b>Disciplinas do grupo:</b> seleccione a Área e o Grupo para visualizar as sete disciplinas.</div><div class="form-actions"><button type="submit">Guardar estudante</button><button type="button" class="secondary" onclick="closeForm('studentFormPanel')">Cancelar</button></div></form></div>
    </section>
@@ -121,7 +142,7 @@ label{display:block;font-weight:600;font-size:12px;margin:11px 0 5px;color:#3440
     <div class="panel"><div class="toolbar no-print"><input id="reportSearch" placeholder="Pesquisar estudante..." oninput="renderReport()"><select id="reportClass" onchange="renderReport()"><option value="">Todas as turmas</option></select><select id="reportSubject" onchange="renderReport()"><option value="">Todas as disciplinas</option></select></div><p class="muted no-print">A pauta apresenta a média de cada disciplina (média das notas dos módulos lançados), a média global e a situação do estudante. A média global considera apenas disciplinas com avaliação.</p><div class="table-wrap"><table><thead id="reportHead"></thead><tbody id="reportTable"></tbody></table></div></div>
    </section>
    <section id="page-boletim" class="page hidden">
-    <div class="pagehead"><div><h2>Boletim individual</h2><p>Consulte e imprima o aproveitamento de um estudante.</p></div><button onclick="window.print()" class="no-print">Imprimir boletim</button></div>
+    <div class="pagehead"><div><h2>Boletim individual</h2><p>Consulte, imprima ou guarde o boletim em PDF.</p></div><button onclick="printBoletim()" class="no-print">Guardar / Imprimir PDF</button></div>
     <div class="panel no-print"><label>Seleccionar estudante</label><select id="boletimStudent" onchange="renderBoletim()"></select></div><div id="boletimContent" class="panel"><div class="empty">Seleccione um estudante para visualizar o boletim.</div></div>
    </section>
    <section id="page-accounts" class="page hidden">
@@ -306,6 +327,12 @@ function closeForm(id){$(id).classList.add('hidden')}
 const CURRICULUM={A1:['Português','Inglês','História','Francês','Geografia','Matemática','Filosofia'],A2:['Português','Inglês','História','Biologia','Geografia','Matemática','Filosofia'],B1:['Português','Inglês','Biologia','Química','Geografia','Matemática','Filosofia'],B2:['Português','Inglês','Biologia','Química','Física','Matemática','Filosofia']};
 function curriculumNames(student){return CURRICULUM[student?.groupCode]||[]}
 function curriculumSubjects(student){const names=curriculumNames(student);return db.subjects.filter(sub=>names.some(n=>n.localeCompare(sub.name,'pt',{sensitivity:'base'})===0))}
+// Ordem institucional: Português, restantes disciplinas de Letras e, por fim, Ciências.
+const SUBJECT_ORDER=['Português','Inglês','História','Francês','Geografia','Matemática','Filosofia','Biologia','Química','Física'];
+function orderSubjects(list){
+ const rank=name=>{const i=SUBJECT_ORDER.findIndex(n=>n.localeCompare(name,'pt',{sensitivity:'base'})===0);return i<0?SUBJECT_ORDER.length:i};
+ return [...list].sort((a,b)=>rank(a.name)-rank(b.name)||a.name.localeCompare(b.name,'pt',{sensitivity:'base'}));
+}
 function updateCurriculumPreview(){const box=$('studentCurriculumPreview');if(!box)return;const group=$('studentGroup').value,names=CURRICULUM[group]||[];if(!names.length){box.innerHTML='<b>Disciplinas do grupo:</b> seleccione a Área e o Grupo para visualizar as sete disciplinas.';return;}const missing=names.filter(n=>!db.subjects.some(sub=>n.localeCompare(sub.name,'pt',{sensitivity:'base'})===0));box.innerHTML='<b>Disciplinas atribuídas automaticamente — '+group+':</b><ul style="margin:7px 0 0;padding-left:20px">'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><small>As disciplinas são determinadas pelo grupo; não é necessário seleccioná-las manualmente.</small>'+(missing.length?'<p style="color:#b54708;margin:8px 0 0"><b>Atenção:</b> falta(m) cadastrar no portal: '+missing.map(esc).join(', ')+'. A Direcção deve verificar a lista de disciplinas.</p>':'');}
 function updateStudentGroups(selected=''){const area=$('studentArea').value,group=$('studentGroup');const options=area==='Letras'?['A1','A2']:area==='Ciências'?['B1','B2']:[];group.innerHTML=options.length?'<option value="">Seleccione o grupo...</option>'+options.map(x=>`<option value="${x}">${x}</option>`).join(''):'<option value="">Seleccione primeiro a área...</option>';group.disabled=!options.length;group.value=options.includes(selected)?selected:'';updateCurriculumPreview();}
 $('studentArea').addEventListener('change',()=>updateStudentGroups());$('studentGroup').addEventListener('change',updateCurriculumPreview);
@@ -388,21 +415,81 @@ function renderReport(){
  const q=($('reportSearch')?.value||'').trim().toLocaleLowerCase();
  const cl=$('reportClass')?.value||'';
  const selectedSubject=$('reportSubject')?.value||'';
- const subjects=selectedSubject?db.subjects.filter(x=>x.id===selectedSubject):db.subjects;
+ const subjects=orderSubjects(selectedSubject?db.subjects.filter(x=>x.id===selectedSubject):db.subjects);
  const rows=db.students.filter(st=>(!cl||st.className===cl)&&(st.name+' '+st.code).toLocaleLowerCase().includes(q));
  const head=$('reportHead');
  if(head)head.innerHTML='<tr><th>Código</th><th>Nome do estudante</th><th>Turma</th>'+subjects.map(sub=>`<th>${esc(sub.name)}<br><small>Média</small></th>`).join('')+'<th>Disciplinas avaliadas</th><th>Média global</th><th>Situação</th></tr>';
  $('reportTable').innerHTML=rows.length?rows.map(st=>{
-   const allAverages=curriculumSubjects(st).map(sub=>({subject:sub,value:studentSubjectAverage(st.id,sub.id)}));
+   // A pauta conta todas as disciplinas com notas reais, mesmo que o estudante
+   // ainda não tenha área/grupo preenchidos ou a matriz curricular esteja incompleta.
+   const allAverages=orderSubjects(db.subjects).map(sub=>({subject:sub,value:studentSubjectAverage(st.id,sub.id)}));
    const assessed=allAverages.filter(x=>x.value!==null);
    const rawGlobal=average(assessed.map(x=>x.value));
    const global=rawGlobal===null?null:Math.round(rawGlobal);
-   const subjectCells=subjects.map(sub=>{const value=studentSubjectAverage(st.id,sub.id);return `<td>${value===null?'—':`<b>${value.toFixed(1)}</b>`}</td>`}).join('');
+   const subjectCells=subjects.map(sub=>{const value=studentSubjectAverage(st.id,sub.id);return `<td>${value===null?'—':`<b>${Math.round(value)}</b>`}</td>`}).join('');
    const status=global===null?'<span class="pill neutral">Sem avaliação</span>':`<span class="pill ${global>=10?'pass':'fail'}">${global>=10?'Aprovado':'Reprovado'}</span>`;
    return `<tr><td>${esc(st.code)}</td><td>${esc(st.name)}</td><td>${esc(st.className)}</td>${subjectCells}<td>${assessed.length}</td><td><b>${global===null?'0':String(global)}</b></td><td>${status}</td></tr>`;
  }).join(''):`<tr><td colspan="${subjects.length+6}" class="empty">Sem estudantes para apresentar.</td></tr>`;
 }
-function renderBoletim(){if(!$('boletimContent'))return;let id=$('boletimStudent').value;if(currentUser?.role==='Estudante'){const ownStudent=db.students.find(s=>s.profileId===currentUser.id&&s.id===currentUser.link)||db.students.find(s=>s.id===currentUser.link);id=ownStudent?.id||'';}let s=db.students.find(x=>x.id===id);if(!s){$('boletimContent').innerHTML='<div class="empty">Seleccione um estudante para visualizar o boletim.</div>';return}let rows=curriculumSubjects(s).map(sub=>{let gs=db.grades.filter(g=>g.studentId===id&&g.subjectId===sub.id).sort((a,b)=>a.module-b.module),av=average(gs.map(g=>g.value));return {sub,gs,av}});let vals=rows.filter(r=>r.av!==null).map(r=>r.av),rawGlobal=average(vals),global=rawGlobal===null?null:Math.round(rawGlobal);$('boletimContent').innerHTML=`<div style="text-align:center;border-bottom:2px solid #183b5a;padding-bottom:12px;margin-bottom:15px"><b>${esc(db.settings.schoolName)}</b><div>${esc(db.settings.schoolLocation)}</div><h2 style="color:#173b5d;margin:12px 0 2px">BOLETIM DE NOTAS — PESD 2</h2><small>Ano lectivo ${esc(db.settings.schoolYear)}</small></div><p><b>Estudante:</b> ${esc(s.name)} &nbsp; <b>Código:</b> ${esc(s.code)} &nbsp; <b>Turma:</b> ${esc(s.className)}</p><div class="table-wrap"><table><thead><tr><th>Disciplina</th>${MODULES.map(m=>`<th>${m.replace('Módulo ','M')}</th>`).join('')}<th>Média</th><th>Resultado</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.sub.name)}</td>${MODULES.map((m,i)=>{let g=r.gs.find(x=>x.module===i+1);return `<td>${g?g.value.toFixed(1):'—'}</td>`}).join('')}<td><b>${r.av===null?'0.0':r.av.toFixed(1)}</b></td><td>${r.av===null?'—':r.av>=10?'Aprovado':'Reprovado'}</td></tr>`).join('')}</tbody></table></div><h3 style="text-align:right;margin-top:18px">Média global: ${global===null?'0':String(global)} valores</h3><p style="text-align:right">${global===null?'Sem avaliação':global>=10?'Situação: APROVADO':'Situação: NÃO APROVADO'}</p><div style="display:flex;justify-content:space-between;margin-top:55px"><span>O Tutor: ____________________</span><span>A Direcção: ____________________</span></div>`}
+function renderBoletim(){
+ if(!$('boletimContent'))return;
+ let id=$('boletimStudent').value;
+ if(currentUser?.role==='Estudante'){
+  const ownStudent=db.students.find(s=>s.profileId===currentUser.id&&s.id===currentUser.link)||db.students.find(s=>s.id===currentUser.link);
+  id=ownStudent?.id||'';
+ }
+ const student=db.students.find(x=>x.id===id);
+ if(!student){$('boletimContent').innerHTML='<div class="empty">Seleccione um estudante para visualizar o boletim.</div>';return;}
+ const rows=orderSubjects(curriculumSubjects(student)).map(sub=>{
+  const grades=db.grades.filter(g=>g.studentId===id&&g.subjectId===sub.id).sort((a,b)=>a.module-b.module);
+  const avg=average(grades.map(g=>g.value));
+  return {sub,grades,avg};
+ });
+ const assessed=rows.filter(r=>r.avg!==null);
+ const globalRaw=average(assessed.map(r=>r.avg));
+ const global=globalRaw===null?null:Math.round(globalRaw);
+ const dateText=new Date().toLocaleDateString('pt-PT');
+ $('boletimContent').innerHTML=`
+ <div class="boletim-print" style="color:#172b3a">
+  <div style="text-align:center;border-bottom:3px double #183b5a;padding:0 0 13px;margin-bottom:16px">
+   <div style="font-size:17px;font-weight:800;letter-spacing:.4px">${esc(db.settings.schoolName)}</div>
+   <div style="font-size:12px;margin-top:4px">${esc(db.settings.schoolLocation)}</div>
+   <h2 style="color:#173b5d;margin:13px 0 3px;font-size:20px">BOLETIM INDIVIDUAL DE NOTAS</h2>
+   <div style="font-size:12px;font-weight:600">PESD 2 · SISTEMA MODULAR · ANO LECTIVO ${esc(db.settings.schoolYear)}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;border:1px solid #b9c5d0;padding:12px;margin-bottom:15px;font-size:12px">
+   <div><b>Nome completo:</b> ${esc(student.name)}</div><div><b>Código:</b> ${esc(student.code)}</div>
+   <div><b>Área curricular:</b> ${esc(student.area||'—')}</div><div><b>Grupo:</b> ${esc(student.groupCode||'—')}</div>
+   <div><b>Turma:</b> ${esc(student.className||'—')}</div><div><b>Estado:</b> ${esc(student.status||'—')}</div>
+  </div>
+  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;text-align:center;font-size:11px">
+   <thead><tr style="background:#eaf0f5"><th style="text-align:left">Disciplina</th>${MODULES.map(m=>`<th>${m.replace('Módulo ','M')}</th>`).join('')}<th>Média</th><th>Resultado</th></tr></thead>
+   <tbody>${rows.map(r=>`<tr><td style="text-align:left;font-weight:600">${esc(r.sub.name)}</td>${MODULES.map((m,i)=>{const g=r.grades.find(x=>x.module===i+1);return `<td>${g?Number(g.value).toFixed(1):'—'}</td>`}).join('')}<td><b>${r.avg===null?'—':String(Math.round(r.avg))}</b></td><td>${r.avg===null?'Sem nota':r.avg>=10?'Aprovado':'Reprovado'}</td></tr>`).join('')}</tbody>
+  </table></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:17px">
+   <div style="border:1px solid #183b5a;padding:10px 16px;min-width:220px;text-align:center">
+    <div style="font-size:11px">MÉDIA GLOBAL</div>
+    <div style="font-size:24px;font-weight:800;color:#173b5d">${global===null?'—':global+' valores'}</div>
+    <div style="font-size:12px;font-weight:700">${global===null?'Sem avaliação':global>=10?'APROVADO':'NÃO APROVADO'}</div>
+   </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:25px;margin-top:54px;font-size:12px">
+   <div style="width:42%;text-align:center;border-top:1px solid #333;padding-top:7px">O Tutor</div>
+   <div style="width:42%;text-align:center;border-top:1px solid #333;padding-top:7px">A Direcção</div>
+  </div>
+  <div style="text-align:right;font-size:10px;color:#555;margin-top:22px">Emitido em ${dateText} · Portal Escolar PESD 2</div>
+ </div>`;
+}
+function printBoletim(){
+ const id=$('boletimStudent')?.value;
+ if(currentUser?.role!=='Estudante'&&!id){alert('Seleccione primeiro um estudante.');return;}
+ renderBoletim();
+ document.body.classList.add('print-boletim');
+ const cleanup=()=>document.body.classList.remove('print-boletim');
+ window.addEventListener('afterprint',cleanup,{once:true});
+ window.print();
+ setTimeout(cleanup,1500);
+}
 function renderDashboard(){if(!$('moduleCards'))return;$('schoolYearLabel').textContent='Ano lectivo '+db.settings.schoolYear;$('moduleCards').innerHTML=MODULES.map((m,i)=>`<div class="module"><strong>${m}</strong><p>Estrutura de avaliação modular · ${i+1}º módulo</p></div>`).join('');$('recentBox').innerHTML=db.logs.length?db.logs.slice(0,6).map(l=>`<div style="padding:8px 0;border-bottom:1px solid #edf0f4"><b>${esc(l.msg)}</b><div class="muted" style="font-size:11px">${esc(l.date)}</div></div>`).join(''):'Ainda não existem actividades registadas.'}
 function renderAccounts(){
  if(!$('accountsTable'))return;
@@ -532,14 +619,14 @@ function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'applicati
 function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.students||!x.users||!x.subjects||!x.grades)throw Error();if(confirm('A importação substituirá os dados actuais. Continuar?')){db=x;save();renderAll();alert('Cópia restaurada com sucesso.')}}catch(err){alert('Ficheiro inválido ou incompatível.')}e.target.value=''};r.readAsText(f)}
 function resetData(){if(!confirm('Esta operação elimina os dados actuais e repõe a conta inicial. Continuar?'))return;db=initialDB();save();renderAll();alert('Dados repostos. Utilize admin / PESD2026!.')}
 function exportCSV(){
- const subjects=db.subjects;
+ const subjects=orderSubjects(db.subjects);
  const lines=[['Código','Estudante','Turma',...subjects.map(x=>`Média — ${x.name}`),'Disciplinas avaliadas','Média global','Situação']];
  db.students.forEach(st=>{
    const vals=subjects.map(sub=>studentSubjectAverage(st.id,sub.id));
    const assessed=vals.filter(v=>v!==null);
    const rawGlobal=average(assessed);
    const global=rawGlobal===null?null:Math.round(rawGlobal);
-   lines.push([st.code,st.name,st.className,...vals.map(v=>v===null?'':v.toFixed(1)),assessed.length,global===null?'0':String(global),global===null?'Sem avaliação':global>=10?'Aprovado':'Reprovado']);
+   lines.push([st.code,st.name,st.className,...vals.map(v=>v===null?'':String(Math.round(v))),assessed.length,global===null?'0':String(global),global===null?'Sem avaliação':global>=10?'Aprovado':'Reprovado']);
  });
  const csv='\\ufeff'+lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
@@ -578,6 +665,145 @@ async function saveStudentToCloud(e){
   alert('Não foi possível guardar o estudante. '+msg);
  }finally{submit.disabled=false;submit.textContent='Guardar estudante'}
 }
+
+// Fase 13 — importação Excel: actualiza por código e nunca substitui vínculos de contas existentes.
+let studentsExcelRows = [];
+let studentsExcelValidated = false;
+function excelCell(row, name) {
+ const wanted = String(name).trim().toLocaleLowerCase('pt');
+ const key = Object.keys(row).find(k => String(k).trim().toLocaleLowerCase('pt') === wanted);
+ return key === undefined ? '' : row[key];
+}
+function excelText(value) {
+ if(value === null || value === undefined) return '';
+ if(value instanceof Date) return value.toISOString().slice(0,10);
+ return String(value).trim();
+}
+function excelDate(value) {
+ if(!value) return null;
+ if(value instanceof Date && !isNaN(value)) return value.toISOString().slice(0,10);
+ if(typeof value === 'number' && window.XLSX) {
+  const d = XLSX.SSF.parse_date_code(value);
+  if(d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+ }
+ const s=String(value).trim();
+ if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+ const m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+ if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ return null;
+}
+function readStudentExcelRow(row, index) {
+ const code=excelText(excelCell(row,'Código'));
+ const name=excelText(excelCell(row,'Nome completo'));
+ const area=excelText(excelCell(row,'Área curricular'));
+ const groupCode=excelText(excelCell(row,'Grupo')).toUpperCase();
+ const className=excelText(excelCell(row,'Turma'));
+ const sexRaw=excelText(excelCell(row,'Sexo'));
+ const sex=sexRaw==='Não indicado'?'':sexRaw;
+ const phone=excelText(excelCell(row,'Contacto'));
+ const birthDate=excelDate(excelCell(row,'Data de nascimento'));
+ const yearRaw=excelCell(row,'Ano de matrícula');
+ const enrollmentYear=Number(yearRaw);
+ const statusRaw=excelText(excelCell(row,'Estado'));
+ const status=statusRaw==='Ativo'?'Activo':statusRaw;
+ const email=excelText(excelCell(row,'Email individual')).toLowerCase();
+ const errors=[];
+ if(!code) errors.push('Código obrigatório');
+ if(!name) errors.push('Nome completo obrigatório');
+ if(!['Letras','Ciências'].includes(area)) errors.push('Área deve ser Letras ou Ciências');
+ const validGroups=area==='Letras'?['A1','A2']:['B1','B2'];
+ if(!validGroups.includes(groupCode)) errors.push('Grupo incompatível com a área');
+ if(!Number.isInteger(enrollmentYear)||enrollmentYear<2000||enrollmentYear>2100) errors.push('Ano de matrícula inválido');
+ if(!['Activo','Desistente','Transferido'].includes(status)) errors.push('Estado inválido');
+ if(excelCell(row,'Data de nascimento') && !birthDate) errors.push('Data de nascimento inválida');
+ if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Email inválido');
+ if(sex && !['Masculino','Feminino'].includes(sex)) errors.push('Sexo inválido');
+ return {line:index+2,code,name,area,groupCode,className,sex,phone,birthDate,enrollmentYear,status,email,errors};
+}
+function previewStudentsExcel() {
+ const file=$('studentsExcelFile').files[0];
+ studentsExcelRows=[];studentsExcelValidated=false;$('importStudentsExcelBtn').disabled=true;
+ if(!file){$('studentsExcelStatus').textContent='Seleccione primeiro um ficheiro Excel.';return;}
+ if(!window.XLSX){$('studentsExcelStatus').textContent='Não foi possível carregar o leitor Excel. Verifique a ligação à internet e recarregue a página.';return;}
+ const reader=new FileReader();
+ reader.onload=ev=>{
+  try{
+   const wb=XLSX.read(ev.target.result,{type:'array',cellDates:true});
+   const sheet=wb.Sheets[wb.SheetNames[0]];
+   const raw=XLSX.utils.sheet_to_json(sheet,{defval:'',raw:true});
+   if(!raw.length) throw new Error('A primeira folha não contém linhas de estudantes.');
+   const required=['Código','Nome completo','Área curricular','Grupo','Turma','Sexo','Contacto','Data de nascimento','Ano de matrícula','Estado','Email individual'];
+   const headers=Object.keys(raw[0]).map(x=>String(x).trim());
+   const missing=required.filter(h=>!headers.some(x=>x.toLocaleLowerCase('pt')===h.toLocaleLowerCase('pt')));
+   if(missing.length) throw new Error('Cabeçalhos em falta: '+missing.join(', '));
+   studentsExcelRows=raw.map((r,i)=>readStudentExcelRow(r,i)).filter(r=>r.code||r.name||r.email);
+   const seen=new Set();
+   studentsExcelRows.forEach(r=>{const k=r.code.toLocaleLowerCase();if(k&&seen.has(k))r.errors.push('Código repetido no Excel');if(k)seen.add(k);});
+   studentsExcelRows.forEach(r=>{
+    const existing=db.students.find(s=>s.code.toLocaleLowerCase()===r.code.toLocaleLowerCase());
+    r.existing=!!existing;r.hasAccount=!!existing?.profileId;
+    if(existing?.profileId) r.accountNote='Conta existente será preservada';
+    else if(r.email) r.accountNote='Conta poderá ser criada após importar';
+    else r.accountNote='Sem email: não será criada conta';
+   });
+   const invalid=studentsExcelRows.filter(r=>r.errors.length).length;
+   studentsExcelValidated=studentsExcelRows.length>0&&invalid===0;
+   $('studentsExcelStatus').textContent=`Linhas encontradas: ${studentsExcelRows.length}. Novos: ${studentsExcelRows.filter(r=>!r.existing).length}. Actualizações: ${studentsExcelRows.filter(r=>r.existing).length}. Com erros: ${invalid}. ${invalid?'Corrija o Excel antes de importar.':'Validação concluída. Pode importar.'}`;
+   $('studentsExcelPreview').innerHTML=`<table><thead><tr><th>Linha</th><th>Código</th><th>Nome</th><th>Operação</th><th>Conta</th><th>Validação</th></tr></thead><tbody>${studentsExcelRows.map(r=>`<tr><td>${r.line}</td><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${r.existing?'Actualizar':'Novo'}</td><td>${esc(r.accountNote)}</td><td style="color:${r.errors.length?'#b42318':'#16845b'}">${esc(r.errors.join('; ')||'OK')}</td></tr>`).join('')}</tbody></table>`;
+   $('importStudentsExcelBtn').disabled=!studentsExcelValidated;
+  }catch(err){$('studentsExcelStatus').textContent='Erro ao ler o Excel: '+err.message;$('studentsExcelPreview').innerHTML='';}
+ };
+ reader.readAsArrayBuffer(file);
+}
+async function importStudentsExcel() {
+ if(currentUser?.role!=='Direcção'){alert('Apenas a Direcção pode importar estudantes.');return;}
+ if(!studentsExcelValidated||!studentsExcelRows.length){alert('Valide primeiro um ficheiro Excel sem erros.');return;}
+ const newAccounts=[];
+ const button=$('importStudentsExcelBtn');button.disabled=true;button.textContent='A importar…';
+ let inserted=0,updated=0,accountsCreated=0,accountErrors=[];
+ try{
+  for(const r of studentsExcelRows){
+   const existing=db.students.find(s=>s.code.toLocaleLowerCase()===r.code.toLocaleLowerCase());
+   const payload={student_code:r.code,full_name:r.name,area:r.area,group_code:r.groupCode,class_name:r.className||null,sex:r.sex||null,phone:r.phone||null,birth_date:r.birthDate,enrollment_year:r.enrollmentYear,status:r.status};
+   let result;
+   if(existing){
+    // Não enviar profile_id: o vínculo de autenticação existente fica intacto.
+    result=await supabaseClient.from('students').update(payload).eq('id',existing.id).select('id,profile_id').single();
+    if(!result.error)updated++;
+   }else{
+    result=await supabaseClient.from('students').insert({...payload,profile_id:null}).select('id,profile_id').single();
+    if(!result.error)inserted++;
+   }
+   if(result.error)throw new Error(`Linha ${r.line} (${r.code}): ${result.error.message}`);
+   const recordId=result.data.id;
+   const linked=!!result.data.profile_id||!!existing?.profileId;
+   if(r.email&&!linked)newAccounts.push({email:r.email,full_name:r.name,account_type:'estudante',record_id:recordId});
+  }
+  await loadCloudData();renderAll();
+  if(newAccounts.length){
+   try{
+    const {data,error}=await supabaseClient.functions.invoke('gerir-contas-pesd',{body:{password:'12345678',accounts:newAccounts}});
+    if(error)throw error;
+    const results=data?.results||data?.data?.results||[];
+    accountsCreated=results.filter(x=>x.success||x.status==='success').length;
+    accountErrors=results.filter(x=>!(x.success||x.status==='success')).map(x=>`${x.email||'Conta'}: ${x.error||x.message||'não criada'}`);
+   }catch(err){accountErrors.push('Falha ao criar contas: '+(err.message||String(err)));}
+  }
+  await loadCloudData();renderAll();
+  let message=`Importação concluída. Novos estudantes: ${inserted}. Actualizados: ${updated}.`;
+  if(newAccounts.length)message+=` Contas criadas: ${accountsCreated} de ${newAccounts.length}.`;
+  if(accountErrors.length)message+=`\nAvisos: ${accountErrors.join(' | ')}`;
+  $('studentsExcelStatus').textContent=message;
+  alert(message);
+  studentsExcelValidated=false;$('importStudentsExcelBtn').disabled=true;
+ }catch(err){
+  console.error('Importação Excel:',err);
+  $('studentsExcelStatus').textContent='A importação foi interrompida: '+err.message+' Os registos já processados permanecem guardados; pode corrigir o ficheiro e voltar a validar.';
+  alert('Importação interrompida. '+err.message);
+  try{await loadCloudData();renderAll();}catch(refreshErr){console.error(refreshErr);}
+ }finally{button.textContent='Importar estudantes';button.disabled=!studentsExcelValidated;}
+}
+
 $('studentForm').addEventListener('submit',saveStudentToCloud,true);
 const subjectFormBlocked=$('subjectForm');if(subjectFormBlocked)subjectFormBlocked.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();alert('A gestão de disciplinas continua bloqueada nesta fase.');},true);
 $('gradeForm').addEventListener('submit',saveGradeToCloud,true);
