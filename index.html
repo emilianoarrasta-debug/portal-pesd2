@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE htid="accountName"ml>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
@@ -328,7 +328,7 @@ label{display:block;font-weight:600;font-size:12px;margin:11px 0 5px;color:#3440
 
         <div id="accountNameField">
           <label>Nome completo *</label>
-          <input id="accountName" required readonly>
+         <input id="accountName" required>
         </div>
 
         <div>
@@ -1349,9 +1349,11 @@ function populateAccountLinks(){
   el.innerHTML='<option value="">Não aplicável</option>';
   el.value='';
   $('accountName').value='';
+  $('accountName').readOnly=false;
   return;
- }
+}
 
+$('accountName').readOnly=true;
  // Tutores e estudantes precisam de registo associado.
  const allRecords=type==='tutor'
   ?db.tutors
