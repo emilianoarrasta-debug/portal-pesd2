@@ -1328,16 +1328,57 @@ function navigate(page){
  if(page==='boletim')renderBoletim();
 }
 
+
 function populateAccountLinks(){
- const type=$('accountRole')?.value||'tutor',el=$('accountLink');if(!el)return;
- const allRecords=type==='tutor'?db.tutors:db.students;
- const records=allRecords.filter(r=>!r.profileId&&(type!=='tutor'||r.active!==false));
+ const type=$('accountRole')?.value||'tutor';
+ const el=$('accountLink');
+ if(!el)return;
+
+ const isDirector=[
+  'director_escola',
+  'director_pedagogico'
+ ].includes(type);
+
+ // Directores não precisam de associação.
+ const field=el.parentElement;
+ if(field)field.hidden=isDirector;
+
+ el.required=!isDirector;
+
+ if(isDirector){
+  el.innerHTML='<option value="">Não aplicável</option>';
+  el.value='';
+  $('accountName').value='';
+  return;
+ }
+
+ // Tutores e estudantes precisam de registo associado.
+ const allRecords=type==='tutor'
+  ?db.tutors
+  :db.students;
+
+ const records=allRecords.filter(r=>
+  !r.profileId&&
+  (type!=='tutor'||r.active!==false)
+ );
+
  const label=type==='tutor'?'tutores':'estudantes';
- let placeholder=records.length?`Seleccione um registo (${records.length} disponível/eis)...`:
-   (allRecords.length?`Não há ${label} sem conta associada.`:`Não foram encontrados ${label}. Registe primeiro na secção ${type==='tutor'?'Tutores':'Estudantes'}.`);
- el.innerHTML='<option value="">'+esc(placeholder)+'</option>'+records.map(r=>`<option value="${r.id}">${esc(r.code)} — ${esc(r.name)}</option>`).join('');
+
+ const placeholder=records.length
+  ?`Seleccione um registo (${records.length} disponível/eis)...`
+  :(allRecords.length
+    ?`Não há ${label} sem conta associada.`
+    :`Não foram encontrados ${label}. Registe primeiro na secção ${type==='tutor'?'Tutores':'Estudantes'}.`);
+
+ el.innerHTML=
+  '<option value="">'+esc(placeholder)+'</option>'+
+  records.map(r=>
+   `<option value="${r.id}">${esc(r.code)} — ${esc(r.name)}</option>`
+  ).join('');
+
  $('accountName').value='';
 }
+
 async function openAccountForm(){
  if(currentUser?.role!=='Direcção'){alert('Apenas a Direcção pode criar contas.');return;}
  const btn=document.querySelector('[onclick="openAccountForm()"]');
