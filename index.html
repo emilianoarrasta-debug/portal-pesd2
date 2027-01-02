@@ -119,18 +119,91 @@ label{display:block;font-weight:600;font-size:12px;margin:11px 0 5px;color:#3440
      <div id="studentsExcelPreview" class="table-wrap"></div>
     </div>
     <div class="panel"><div class="toolbar"><input id="studentSearch" placeholder="Pesquisar nome, código ou turma..." oninput="renderStudents()"><select id="studentClassFilter" onchange="renderStudents()"><option value="">Todas as turmas</option></select></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Nome completo</th><th>Área</th><th>Grupo</th><th>Turma</th><th>Contacto</th><th>Estado</th><th class="no-print">Acções</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div>
-    <div id="studentFormPanel" class="panel hidden"><h3 id="studentFormTitle">Novo estudante</h3><form id="studentForm"><input type="hidden" id="studentId"><div class="grid-form"><div><label>Código / Nº de processo *</label><input id="studentCode" required></div><div><label>Nome completo *</label><input id="studentName" required></div><div><label>Área *</label><select id="studentArea" required><option value="">Seleccione a área...</option><option value="Letras">Letras</option><option value="Ciências">Ciências</option></select></div><div><label>Grupo *</label><select id="studentGroup" required disabled><option value="">Seleccione primeiro a área...</option></select></div><div><label>Turma</label><input id="studentClass" placeholder="Ex.: 10ª A01"></div><div><label>Sexo</label><select id="studentSex"><option value="">Não indicado</option><option>Masculino</option><option>Feminino</option></select></div><div><label>Contacto</label><input id="studentPhone" type="tel"></div><div><label>Data de nascimento</label><input id="studentBirthDate" type="date"></div><div><label>Ano de matrícula *</label><input id="studentEnrollmentYear" type="number" min="2000" max="2100" required></div><div><label>Estado</label><select id="studentStatus"><option>Activo</option><option>Desistente</option><option>Transferido</option></select></div></div><div id="studentCurriculumPreview" class="notice" style="margin-top:14px"><b>Disciplinas do grupo:</b> seleccione a Área e o Grupo para visualizar as sete disciplinas.</div><div class="form-actions"><button type="submit">Guardar estudante</button><button type="button" class="secondary" onclick="closeForm('studentFormPanel')">Cancelar</button></div></form></div>
+    <div id="studentFormPanel" class="panel hidden"><h3 id="studentFormTitle">Novo estudante</h3><form id="studentForm"><input type="hidden" id="studentId"><div class="grid-form"><div><label>Código / Nº de processo *</label><input id="studentCode" required></div><div><label>Nome completo *</label><input id="studentName" required></div><div><label>Área *</label><select id="studentArea" required><option value="">Seleccione a área...</option><option value="Letras">Letras</option><option value="Ciências">Ciências</option></select></div><div><label>Grupo *</label><select id="studentGroup" required disabled><option value="">Seleccione primeiro a área...</option></select></div><div><label>Turma</label><input id="studentClass" placeholder="Ex.: 10ª A01"></div><div><label>Sexo</label><select id="studentSex"><option value="">Não indicado</option><option>Masculino</option><option>Feminino</option></select></div><div><label>Contacto</label><input id="studentPhone" type="tel"></div><div><label>Data de nascimento</label><input id="studentBirthDate" type="date"></div><div><label>Ano de matrícula *</label><input id="studentEnrollmentYear" type="number" min="2000" max="2100" required></div><div><label>Estado</label><select id="studentStatus">
+ <option>Activo</option>
+ <option>Desistente</option>
+ <option>Transferido</option>
+ <option>Arquivado</option>
+</select></div></div><div id="studentCurriculumPreview" class="notice" style="margin-top:14px"><b>Disciplinas do grupo:</b> seleccione a Área e o Grupo para visualizar as sete disciplinas.</div><div class="form-actions"><button type="submit">Guardar estudante</button><button type="button" class="secondary" onclick="closeForm('studentFormPanel')">Cancelar</button></div></form></div>
    </section>
    <section id="page-tutors" class="page hidden">
     <div class="pagehead"><div><h2>Gestão de tutores</h2><p>Registo e atribuição de disciplinas e grupos aos tutores.</p></div><button class="no-print" onclick="openTutorForm()">+ Novo tutor</button></div>
     <div class="notice">A Direcção pode atribuir cada disciplina a um ou mais grupos (A1, A2, B1 e B2). As contas de acesso são criadas separadamente na secção Utilizadores.</div>
-    <div class="panel"><div class="toolbar"><input id="tutorSearch" placeholder="Pesquisar tutor..." oninput="renderTutors()"></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Nome completo</th><th>Disciplinas e grupos atribuídos</th><th>Contacto</th><th class="no-print">Acções</th></tr></thead><tbody id="tutorsTable"></tbody></table></div></div>
-    <div id="tutorFormPanel" class="panel hidden"><h3 id="tutorFormTitle">Novo tutor</h3><form id="tutorForm"><input type="hidden" id="tutorId"><div class="grid-form"><div><label>Código</label><input id="tutorCode" required></div><div><label>Nome completo *</label><input id="tutorName" required></div><div class="full"><label>Disciplinas e grupos atribuídos ao tutor</label><div id="tutorAssignments" class="table-wrap"></div><small class="muted">Marque os grupos em que o tutor lecciona cada disciplina. Pode seleccionar grupos diferentes para cada disciplina.</small></div><div><label>Contacto</label><input id="tutorPhone"></div></div><div class="form-actions"><button type="submit">Guardar tutor</button><button type="button" class="secondary" onclick="closeForm('tutorFormPanel')">Cancelar</button></div></form></div>
+    <div class="panel"><div class="toolbar"><input id="tutorSearch" placeholder="Pesquisar tutor..." oninput="renderTutors()"></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Nome completo</th><th>Disciplinas e grupos atribuídos</th><th>Contacto</th><th>Estado</th><th class="no-print">Acções</th></tr></thead><tbody id="tutorsTable"></tbody></table></div></div>
+    <div id="tutorFormPanel" class="panel hidden"><h3 id="tutorFormTitle">Novo tutor</h3><form id="tutorForm"><input type="hidden" id="tutorId"><div class="grid-form"><div><label>Código</label><input id="tutorCode" required></div><div><label>Nome completo *</label><input id="tutorName" required></div><div class="full"><label>Disciplinas e grupos atribuídos ao tutor</label><div id="tutorAssignments" class="table-wrap"></div><small class="muted">Marque os grupos em que o tutor lecciona cada disciplina. Pode seleccionar grupos diferentes para cada disciplina.</small></div><div>
+ <label>Contacto</label>
+ <input id="tutorPhone">
+</div>
+<div>
+ <label>Estado do tutor</label>
+ <select id="tutorActive">
+  <option value="true">Activo</option>
+  <option value="false">Desactivado</option>
+ </select>
+</div></div><div class="form-actions"><button type="submit">Guardar tutor</button><button type="button" class="secondary" onclick="closeForm('tutorFormPanel')">Cancelar</button></div></form></div>
    </section>
    <section id="page-subjects" class="page hidden">
     <div class="pagehead"><div><h2>Disciplinas e módulos</h2><p>Configure as disciplinas leccionadas no sistema.</p></div><button onclick="openSubjectForm()" class="no-print">+ Nova disciplina</button></div>
-    <div class="panel"><div class="toolbar"><input id="subjectSearch" placeholder="Pesquisar disciplina..." oninput="renderSubjects()"></div><div class="table-wrap"><table><thead><tr><th>Disciplina</th><th>Tutor responsável</th><th>Módulos activos</th><th class="no-print">Acções</th></tr></thead><tbody id="subjectsTable"></tbody></table></div></div>
-    <div id="subjectFormPanel" class="panel hidden"><h3 id="subjectFormTitle">Nova disciplina</h3><form id="subjectForm"><input type="hidden" id="subjectId"><div class="grid-form"><div><label>Nome da disciplina *</label><input id="subjectName" required></div><div><label>Tutor responsável</label><select id="subjectTutor"><option value="">Sem atribuição</option></select></div><div><label>Número de módulos (1 a 9)</label><select id="subjectModules"></select></div></div><div class="form-actions"><button type="submit">Guardar disciplina</button><button type="button" class="secondary" onclick="closeForm('subjectFormPanel')">Cancelar</button></div></form></div>
+    <div class="panel"><div class="toolbar"><input id="subjectSearch" placeholder="Pesquisar disciplina..." oninput="renderSubjects()"></div><div class="table-wrap"><table>
+ <thead>
+  <tr>
+   <th>Código</th>
+   <th>Disciplina</th>
+   <th>Tutor responsável</th>
+   <th>Módulos</th>
+   <th>Estado</th>
+   <th class="no-print">Acções</th>
+  </tr>
+ </thead><tbody id="subjectsTable"></tbody></table></div></div>
+   <div id="subjectFormPanel" class="panel hidden">
+ <h3 id="subjectFormTitle">Nova disciplina</h3>
+
+ <form id="subjectForm">
+  <input type="hidden" id="subjectId">
+
+  <div class="grid-form">
+
+   <div>
+    <label>Nome da disciplina *</label>
+    <input id="subjectName" required>
+   </div>
+
+   <div>
+    <label>Código da disciplina *</label>
+    <input id="subjectCode" maxlength="10" required>
+   </div>
+
+   <div>
+    <label>Tutor responsável</label>
+    <select id="subjectTutor">
+     <option value="">Sem atribuição</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Número de módulos (1 a 9)</label>
+    <select id="subjectModules"></select>
+   </div>
+
+   <div>
+    <label>Estado da disciplina</label>
+    <select id="subjectActive">
+     <option value="true">Activa</option>
+     <option value="false">Desactivada</option>
+    </select>
+   </div>
+
+  </div>
+
+  <div class="form-actions">
+   <button type="submit">Guardar disciplina</button>
+   <button type="button" class="secondary"
+    onclick="closeForm('subjectFormPanel')">
+    Cancelar
+   </button>
+  </div>
+ </form>
+</div>
    </section>
    <section id="page-grades" class="page hidden">
     <div class="pagehead"><div><h2>Lançamento de notas</h2><p>Registe a classificação de cada estudante por disciplina e módulo.</p></div></div>
@@ -145,28 +218,147 @@ label{display:block;font-weight:600;font-size:12px;margin:11px 0 5px;color:#3440
     <div class="pagehead"><div><h2>Boletim individual</h2><p>Consulte, imprima ou guarde o boletim em PDF.</p></div><button onclick="printBoletim()" class="no-print">Guardar / Imprimir PDF</button></div>
     <div class="panel no-print"><label>Seleccionar estudante</label><select id="boletimStudent" onchange="renderBoletim()"></select></div><div id="boletimContent" class="panel"><div class="empty">Seleccione um estudante para visualizar o boletim.</div></div>
    </section>
-   <section id="page-accounts" class="page hidden">
-    <div class="pagehead"><div><h2>Utilizadores do portal</h2><p>Criação segura de contas para tutores e estudantes já registados.</p></div><button onclick="openAccountForm()" class="no-print">+ Criar conta</button></div>
-    <div class="notice">Apenas a Direcção pode criar contas e redefinir palavras-passe. A redefinição mantém o mesmo utilizador, email, perfil, vínculo e notas. A nova palavra-passe será exigida no próximo acesso.</div>
-    <div class="panel"><div class="table-wrap"><table><thead><tr><th>Conta</th><th>Nome</th><th>Perfil</th><th>Vínculo</th><th>Estado</th></tr></thead><tbody id="accountsTable"></tbody></table></div></div>
-    <div class="panel"><h3>Redefinir palavra-passe de estudante ou tutor</h3>
-     <p class="muted">Use esta opção quando o titular se esqueceu da palavra-passe ou quando o email é apenas de teste. Não é necessário conhecer a palavra-passe antiga nem ter acesso ao email.</p>
-     <form id="adminResetPasswordForm"><div class="grid-form">
-      <div><label>Tipo de conta *</label><select id="resetAccountRole" required><option value="estudante">Estudante</option><option value="tutor">Tutor</option></select></div>
-      <div><label>Conta a redefinir *</label><select id="resetAccountLink" required></select></div>
-      <div><label>Nome completo</label><input id="resetAccountName" readonly></div>
-      <div><label>Nova palavra-passe inicial *</label><input id="resetNewPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo de 8 caracteres"></div>
-      <div><label>Confirmar nova palavra-passe *</label><input id="resetConfirmPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Repita a palavra-passe"></div>
-     </div><div class="form-actions"><button id="adminResetPasswordBtn" type="submit">Redefinir palavra-passe</button></div><div id="adminResetPasswordMessage" class="muted" role="status" aria-live="polite" style="margin-top:10px"></div></form>
+  
+<section id="page-accounts" class="page hidden">
+  <div class="pagehead">
+    <div>
+      <h2>Utilizadores do portal</h2>
+      <p>Gestão e consulta das contas de acesso ao PESD 2.</p>
     </div>
-    <div id="accountFormPanel" class="panel hidden"><h3>Criar conta de acesso</h3><form id="accountForm"><div class="grid-form">
-     <div><label>Tipo de conta *</label><select id="accountRole" required><option value="tutor">Tutor</option><option value="estudante">Estudante</option></select></div>
-     <div><label>Registo a associar *</label><select id="accountLink" required></select></div>
-     <div><label>Nome completo</label><input id="accountName" readonly></div>
-     <div><label>Email de acesso *</label><input id="accountEmail" type="email" autocomplete="off" required></div>
-     <div><label>Palavra-passe inicial *</label><input id="accountPassword" type="password" autocomplete="new-password" minlength="8" required></div>
-    </div><div class="form-actions"><button id="createAccountBtn" type="submit">Criar conta</button><button type="button" class="secondary" onclick="closeForm('accountFormPanel')">Cancelar</button></div></form></div>
-   </section>
+    <button onclick="openAccountForm()" class="no-print">
+      + Criar conta
+    </button>
+  </div>
+
+  <div class="notice">
+    A Direcção é responsável pela criação e gestão das contas.
+    Os directores da escola e pedagógico possuem acesso
+    exclusivamente de consulta.
+  </div>
+
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Conta</th>
+            <th>Nome</th>
+            <th>Perfil</th>
+            <th>Vínculo</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="accountsTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="adminResetPanel">
+    <h3>Redefinir palavra-passe de estudante ou tutor</h3>
+    <p class="muted">
+      Utilize esta opção para redefinir a palavra-passe
+      de uma conta de estudante ou tutor.
+    </p>
+
+    <form id="adminResetPasswordForm">
+      <div class="grid-form">
+        <div>
+          <label>Tipo de conta *</label>
+          <select id="resetAccountRole" required>
+            <option value="estudante">Estudante</option>
+            <option value="tutor">Tutor</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Conta a redefinir *</label>
+          <select id="resetAccountLink" required></select>
+        </div>
+
+        <div>
+          <label>Nome completo</label>
+          <input id="resetAccountName" readonly>
+        </div>
+
+        <div>
+          <label>Nova palavra-passe inicial *</label>
+          <input id="resetNewPassword" type="password"
+            minlength="8" autocomplete="new-password" required>
+        </div>
+
+        <div>
+          <label>Confirmar nova palavra-passe *</label>
+          <input id="resetConfirmPassword" type="password"
+            minlength="8" autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button id="adminResetPasswordBtn" type="submit">
+          Redefinir palavra-passe
+        </button>
+      </div>
+
+      <div id="adminResetPasswordMessage"
+        class="muted" role="status" aria-live="polite"
+        style="margin-top:10px"></div>
+    </form>
+  </div>
+
+  <div id="accountFormPanel" class="panel hidden">
+    <h3>Criar conta de acesso</h3>
+
+    <form id="accountForm">
+      <div class="grid-form">
+
+        <div>
+          <label>Tipo de conta *</label>
+          <select id="accountRole" required>
+            <option value="tutor">Tutor</option>
+            <option value="estudante">Estudante</option>
+            <option value="director_escola">Director da Escola</option>
+            <option value="director_pedagogico">Director Pedagógico</option>
+          </select>
+        </div>
+
+        <div id="accountLinkField">
+          <label>Registo a associar *</label>
+          <select id="accountLink" required></select>
+        </div>
+
+        <div id="accountNameField">
+          <label>Nome completo *</label>
+          <input id="accountName" required readonly>
+        </div>
+
+        <div>
+          <label>Email de acesso *</label>
+          <input id="accountEmail" type="email"
+            autocomplete="off" required>
+        </div>
+
+        <div>
+          <label>Palavra-passe inicial *</label>
+          <input id="accountPassword" type="password"
+            autocomplete="new-password" minlength="8" required>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button id="createAccountBtn" type="submit">
+          Criar conta
+        </button>
+
+        <button type="button" class="secondary"
+          onclick="closeForm('accountFormPanel')">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
    <section id="page-settings" class="page hidden">
     <div class="pagehead"><div><h2>Definições e segurança</h2><p>Dados da instituição, cópias de segurança e palavra-passe.</p></div></div>
     <div class="panel"><h3>Dados da instituição</h3><div class="grid-form"><div><label>Nome da escola</label><input id="schoolName"></div><div><label>Ano lectivo</label><input id="schoolYear"></div><div class="full"><label>Localização</label><input id="schoolLocation"></div></div><div class="form-actions"><button onclick="saveSettings()">Guardar definições</button></div></div>
@@ -199,40 +391,160 @@ const $=id=>document.getElementById(id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showError(message){alert(message);console.error(message)}
+
 async function loadCloudData(){
- const names=['profiles','students','tutors','subjects','modules','tutor_subjects','marks'];
- const results=await Promise.all(names.map(name=>supabaseClient.from(name).select('*')));
- const errors=results.map((r,i)=>r.error?`${names[i]}: ${r.error.message}`:null).filter(Boolean);
- if(errors.length) throw new Error('Não foi possível carregar todos os dados: '+errors.join(' | '));
- const data=Object.fromEntries(names.map((n,i)=>[n,results[i].data||[]]));
- db.accountProfiles=data.profiles;
- db.modules=data.modules;
- const email=currentUser.email;
- const profile=data.profiles.find(x=>x.id===currentUser.id);
- if(!profile) throw new Error('A conta autenticada não possui perfil em public.profiles.');
- const roleMap={direcao:'Direcção',tutor:'Tutor',estudante:'Estudante'};
- const tutorByProfile=new Map(data.tutors.map(t=>[t.profile_id,t]));
- const studentByProfile=new Map(data.students.map(st=>[st.profile_id,st]));
- // Recupera o vínculo real do perfil autenticado para que as permissões encontrem o registo associado.
- currentUser={id:profile.id,email,name:profile.full_name||email,role:roleMap[profile.role]||profile.role,rawRole:profile.role,link:tutorByProfile.get(profile.id)?.id||studentByProfile.get(profile.id)?.id||''};
- db.students=data.students.map(st=>({id:st.id,code:st.student_code,name:st.full_name,area:st.area||'',groupCode:st.group_code||'',className:st.class_name||'',sex:st.sex||'',phone:st.phone||'',birthDate:st.birth_date||'',enrollmentYear:st.enrollment_year||new Date().getFullYear(),status:st.status||'Activo',profileId:st.profile_id}));
- db.tutors=data.tutors.map(t=>{const assignments=data.tutor_subjects.filter(a=>a.tutor_id===t.id).map(a=>({subjectId:a.subject_id,groupCode:a.group_code||'ALL'}));return {id:t.id,code:t.employee_code,name:t.full_name,phone:t.phone||'',active:t.active,profileId:t.profile_id,assignments,subjectIds:[...new Set(assignments.map(a=>a.subjectId))]};});
- db.subjects=data.subjects.map(sub=>({id:sub.id,name:sub.name,code:sub.code,modules:sub.module_count||9,active:sub.active,tutorId:data.tutor_subjects.find(a=>a.subject_id===sub.id)?.tutor_id||''}));
- const moduleNumbers=new Map(data.modules.map(m=>[m.id,m.module_number]));
- db.grades=data.marks.map(m=>({id:m.id,studentId:m.student_id,subjectId:m.subject_id,module:moduleNumbers.get(m.module_id)||1,moduleId:m.module_id,value:Number(m.grade),enteredBy:m.entered_by}));
- // Fase 10: limitar os dados apresentados na sessão de estudante ao seu próprio registo e às suas notas.
- if(profile.role==='estudante'){
-  const ownStudent=db.students.find(st=>st.profileId===profile.id);
-  if(!ownStudent) throw new Error('Esta conta não está associada a um estudante válido. Peça à Direcção para corrigir o vínculo.');
-  db.students=[ownStudent];
-  db.grades=db.grades.filter(mark=>mark.studentId===ownStudent.id);
-  db.tutors=[];
-  db.accountProfiles=[];
-  db.users=[];
- }
- if(profile.role!=='estudante') db.users=[{id:profile.id,username:email||'',name:currentUser.name,role:currentUser.role,link:studentByProfile.get(profile.id)?.id||tutorByProfile.get(profile.id)?.id||''}];
- db.logs=[];
+  const names=[
+    'profiles','students','tutors','subjects',
+    'modules','tutor_subjects','marks'
+  ];
+
+  const results=await Promise.all(
+    names.map(name=>supabaseClient.from(name).select('*'))
+  );
+
+  const errors=results
+    .map((r,i)=>r.error?`${names[i]}: ${r.error.message}`:null)
+    .filter(Boolean);
+
+  if(errors.length){
+    throw new Error(
+      'Não foi possível carregar todos os dados: '+errors.join(' | ')
+    );
+  }
+
+  const data=Object.fromEntries(
+    names.map((n,i)=>[n,results[i].data||[]])
+  );
+
+  const email=currentUser.email;
+  const profile=data.profiles.find(x=>x.id===currentUser.id);
+
+  if(!profile){
+    throw new Error('A conta autenticada não possui perfil em public.profiles.');
+  }
+
+  const roleMap={
+    direcao:'Direcção',
+    tutor:'Tutor',
+    estudante:'Estudante',
+    director_escola:'Director da Escola',
+    director_pedagogico:'Director Pedagógico'
+  };
+
+  const tutorByProfile=new Map(
+    data.tutors.map(t=>[t.profile_id,t])
+  );
+
+  const studentByProfile=new Map(
+    data.students.map(st=>[st.profile_id,st])
+  );
+
+  currentUser={
+    id:profile.id,
+    email,
+    name:profile.full_name||email,
+    role:roleMap[profile.role]||profile.role,
+    rawRole:profile.role,
+    link:
+      tutorByProfile.get(profile.id)?.id||
+      studentByProfile.get(profile.id)?.id||''
+  };
+
+  db.accountProfiles=data.profiles;
+  db.modules=data.modules;
+
+  db.students=data.students.map(st=>({
+    id:st.id,
+    code:st.student_code,
+    name:st.full_name,
+    area:st.area||'',
+    groupCode:st.group_code||'',
+    className:st.class_name||'',
+    sex:st.sex||'',
+    phone:st.phone||'',
+    birthDate:st.birth_date||'',
+    enrollmentYear:st.enrollment_year||new Date().getFullYear(),
+    status:st.status||'Activo',
+    profileId:st.profile_id
+  }));
+
+  db.tutors=data.tutors.map(t=>{
+    const assignments=data.tutor_subjects
+      .filter(a=>a.tutor_id===t.id)
+      .map(a=>({
+        subjectId:a.subject_id,
+        groupCode:a.group_code||'ALL'
+      }));
+
+    return {
+      id:t.id,
+      code:t.employee_code,
+      name:t.full_name,
+      phone:t.phone||'',
+      active:t.active,
+      profileId:t.profile_id,
+      assignments,
+      subjectIds:[...new Set(assignments.map(a=>a.subjectId))]
+    };
+  });
+
+  db.subjects=data.subjects.map(sub=>({
+    id:sub.id,
+    name:sub.name,
+    code:sub.code,
+    modules:sub.module_count||9,
+    active:sub.active,
+    tutorId:data.tutor_subjects.find(
+      a=>a.subject_id===sub.id
+    )?.tutor_id||''
+  }));
+
+  const moduleNumbers=new Map(
+    data.modules.map(m=>[m.id,m.module_number])
+  );
+
+  db.grades=data.marks.map(m=>({
+    id:m.id,
+    studentId:m.student_id,
+    subjectId:m.subject_id,
+    module:moduleNumbers.get(m.module_id)||1,
+    moduleId:m.module_id,
+    value:Number(m.grade),
+    enteredBy:m.entered_by
+  }));
+
+  if(profile.role==='estudante'){
+    const ownStudent=db.students.find(
+      st=>st.profileId===profile.id
+    );
+
+    if(!ownStudent){
+      throw new Error(
+        'Esta conta não está associada a um estudante válido.'
+      );
+    }
+
+    db.students=[ownStudent];
+    db.grades=db.grades.filter(
+      mark=>mark.studentId===ownStudent.id
+    );
+
+    db.tutors=[];
+    db.accountProfiles=[];
+    db.users=[];
+  }else{
+    db.users=[{
+      id:profile.id,
+      username:email||'',
+      name:currentUser.name,
+      role:currentUser.role,
+      link:currentUser.link
+    }];
+  }
+
+  db.logs=[];
 }
+
 async function login(e){
  e.preventDefault();
  const email=$('loginUser').value.trim(),password=$('loginPass').value;
@@ -302,26 +614,172 @@ function load(){renderAll()}
 function save(){refreshStats()}
 function log(msg){db.logs.unshift({msg,date:new Date().toLocaleString('pt-PT')});db.logs=db.logs.slice(0,12)}
 function refreshStats(){if(!$('statStudents'))return;$('statStudents').textContent=db.students.length;$('statTutors').textContent=db.tutors.length;$('statSubjects').textContent=db.subjects.length;$('statGrades').textContent=db.grades.length}
+
 function applyPermissions(){
- document.querySelectorAll('.nav button').forEach(b=>{let page=b.dataset.page;b.classList.remove('hidden');
-  if(currentUser.role==='Tutor'&&!['dashboard','grades'].includes(page))b.classList.add('hidden');
-  if(currentUser.role==='Estudante'&&page!=='boletim')b.classList.add('hidden');
-  if(currentUser.role!=='Direcção'&&page==='accounts')b.classList.add('hidden');
+ const role=currentUser?.rawRole;
+ const isReadOnlyDirector=[
+  'director_escola',
+  'director_pedagogico'
+ ].includes(role);
+
+ // Controlar os menus conforme o perfil.
+ document.querySelectorAll('.nav button').forEach(b=>{
+  const page=b.dataset.page;
+  b.classList.remove('hidden');
+
+  if(currentUser.role==='Tutor'&&
+     !['dashboard','grades'].includes(page)){
+   b.classList.add('hidden');
+  }
+
+  if(currentUser.role==='Estudante'&&page!=='boletim'){
+   b.classList.add('hidden');
+  }
+
+// Definições: acesso exclusivo da Direcção.
+if(role!=='direcao' && page==='settings'){
+ b.classList.add('hidden');
+}
+
+// Utilizadores: consulta permitida aos directores.
+// Tutores e estudantes não têm acesso.
+if(['tutor','estudante'].includes(role) && page==='accounts'){
+ b.classList.add('hidden');
+}
  });
- const gradePanel=$('page-grades');if(gradePanel){const formPanel=gradePanel.querySelector('.panel');if(formPanel)formPanel.classList.toggle('hidden',currentUser.role==='Estudante');}
- if(currentUser.role==='Tutor'){
-  const tutor=db.tutors.find(t=>t.profileId===currentUser.id)||db.tutors.find(t=>t.id===currentUser.link);
-  if(!tutor){alert('Esta conta de tutor não está associada a um tutor válido. Peça à Direcção para corrigir o vínculo.');logout();return}
-  const allowed=db.subjects.filter(x=>(tutor.assignments||[]).some(a=>a.subjectId===x.id));
-  if(!allowed.length){alert('Ainda não existe nenhuma disciplina atribuída a este tutor. Peça à Direcção que faça a atribuição antes de utilizar o lançamento de notas.');logout();return}
+
+ // Directores podem consultar utilizadores,
+// mas não podem aceder às definições.
+if(isReadOnlyDirector){
+ const settingsPage=$('page-settings');
+ if(settingsPage)settingsPage.classList.add('hidden');
+
+ // Ocultar criação e redefinição de contas.
+ $('page-accounts')?.querySelector('.pagehead button')?.classList.add('hidden');
+ $('adminResetPanel')?.classList.add('hidden');
+ $('accountFormPanel')?.classList.add('hidden');
+}
+
+  // Estudantes: ocultar criação e importação.
+  const studentsPage=$('page-students');
+  if(studentsPage){
+   studentsPage.querySelector('.pagehead button')?.classList.add('hidden');
+   studentsPage.querySelector('.panel.no-print')?.classList.add('hidden');
+   $('studentFormPanel')?.classList.add('hidden');
+  }
+
+  // Tutores: ocultar criação e edição.
+  const tutorsPage=$('page-tutors');
+  if(tutorsPage){
+   tutorsPage.querySelector('.pagehead button')?.classList.add('hidden');
+   $('tutorFormPanel')?.classList.add('hidden');
+  }
+
+  // Disciplinas: ocultar criação e edição.
+  const subjectsPage=$('page-subjects');
+  if(subjectsPage){
+   subjectsPage.querySelector('.pagehead button')?.classList.add('hidden');
+   $('subjectFormPanel')?.classList.add('hidden');
+  }
+
+  // Notas: ocultar o formulário de lançamento.
+  const gradePage=$('page-grades');
+  if(gradePage){
+   gradePage.querySelector('.panel')?.classList.add('hidden');
+  }
  }
+
+ // Manter as permissões do estudante.
+ const gradePanel=$('page-grades');
+ if(gradePanel&&currentUser.role==='Estudante'){
+  gradePanel.querySelector('.panel')?.classList.add('hidden');
+ }
+
+ // Validar vínculo e atribuições do tutor.
+ if(currentUser.role==='Tutor'){
+  const tutor=db.tutors.find(t=>
+   t.profileId===currentUser.id
+  )||db.tutors.find(t=>t.id===currentUser.link);
+
+  if(!tutor){
+   alert('Esta conta de tutor não está associada a um tutor válido. Peça à Direcção para corrigir o vínculo.');
+   logout();
+   return;
+  }
+
+  const allowed=db.subjects.filter(x=>
+   (tutor.assignments||[]).some(a=>a.subjectId===x.id)
+  );
+
+  if(!allowed.length){
+   alert('Ainda não existe nenhuma disciplina atribuída a este tutor. Peça à Direcção que faça a atribuição antes de utilizar o lançamento de notas.');
+   logout();
+   return;
+  }
+ }
+
+ // Manter o acesso restrito do estudante ao próprio boletim.
  if(currentUser.role==='Estudante'){
-  if(!db.students.some(s=>s.profileId===currentUser.id||s.id===currentUser.link)){currentUser.link='';alert('Esta conta não está associada a um estudante válido. Peça à Direcção para corrigir o vínculo.');logout();return}
-  currentUser.link=db.students.find(s=>s.profileId===currentUser.id||s.id===currentUser.link)?.id||'';$('boletimStudent').value=currentUser.link;
+  if(!db.students.some(s=>
+   s.profileId===currentUser.id||s.id===currentUser.link
+  )){
+   currentUser.link='';
+   alert('Esta conta não está associada a um estudante válido. Peça à Direcção para corrigir o vínculo.');
+   logout();
+   return;
+  }
+
+  currentUser.link=db.students.find(s=>
+   s.profileId===currentUser.id||s.id===currentUser.link
+  )?.id||'';
+
+  $('boletimStudent').value=currentUser.link;
  }
 }
+
 async function logout(){await supabaseClient.auth.signOut();$('app').style.display='none';$('passwordScreen').style.display='none';$('loginScreen').style.display='grid';$('loginForm').reset();$('firstPasswordForm').reset();currentUser=null;currentAuthUser=null}
-function navigate(page){if(currentUser?.role==='Estudante'&&!['boletim'].includes(page))page='boletim';document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('topTitle').textContent=document.querySelector(`[data-page="${page}"] span`)?.textContent||'Boletim individual';renderAll();if(page==='boletim')renderBoletim()}
+function navigate(page){
+ const role=currentUser?.rawRole;
+
+ // O estudante só pode consultar o próprio boletim.
+ if(role==='estudante'&&page!=='boletim'){
+  page='boletim';
+ }
+
+ // Os directores de consulta não podem abrir áreas administrativas.
+ if(
+  ['director_escola','director_pedagogico'].includes(role)&&
+  ['accounts','settings'].includes(page)
+ ){
+  alert('Não tem permissão para aceder a esta área administrativa.');
+  page='dashboard';
+ }
+
+ document.querySelectorAll('.page').forEach(x=>
+  x.classList.add('hidden')
+ );
+
+ const target=$('page-'+page);
+
+ if(!target){
+  page='dashboard';
+  $('page-dashboard')?.classList.remove('hidden');
+ }else{
+  target.classList.remove('hidden');
+ }
+
+ document.querySelectorAll('.nav button').forEach(b=>
+  b.classList.toggle('active',b.dataset.page===page)
+ );
+
+ $('topTitle').textContent=
+  document.querySelector(`[data-page="${page}"] span`)?.textContent||
+  'Boletim individual';
+
+ renderAll();
+
+ if(page==='boletim')renderBoletim();
+}
 function renderAll(){renderDashboard();renderStudents();renderTutors();renderSubjects();renderGrades();renderReport();renderAccounts();populateSelects();refreshStats()}
 function closeForm(id){$(id).classList.add('hidden')}
 const CURRICULUM={A1:['Português','Inglês','História','Francês','Geografia','Matemática','Filosofia'],A2:['Português','Inglês','História','Biologia','Geografia','Matemática','Filosofia'],B1:['Português','Inglês','Biologia','Química','Geografia','Matemática','Filosofia'],B2:['Português','Inglês','Biologia','Química','Física','Matemática','Filosofia']};
@@ -337,27 +795,317 @@ function updateCurriculumPreview(){const box=$('studentCurriculumPreview');if(!b
 function updateStudentGroups(selected=''){const area=$('studentArea').value,group=$('studentGroup');const options=area==='Letras'?['A1','A2']:area==='Ciências'?['B1','B2']:[];group.innerHTML=options.length?'<option value="">Seleccione o grupo...</option>'+options.map(x=>`<option value="${x}">${x}</option>`).join(''):'<option value="">Seleccione primeiro a área...</option>';group.disabled=!options.length;group.value=options.includes(selected)?selected:'';updateCurriculumPreview();}
 $('studentArea').addEventListener('change',()=>updateStudentGroups());$('studentGroup').addEventListener('change',updateCurriculumPreview);
 $('studentArea').addEventListener('change',()=>updateStudentGroups());
-function openStudentForm(id=''){if(currentUser?.role!=='Direcção'){alert('Apenas a Direcção pode cadastrar estudantes.');return}$('studentForm').reset();$('studentId').value='';$('studentEnrollmentYear').value=new Date().getFullYear();updateStudentGroups();$('studentFormTitle').textContent='Novo estudante';if(id){let s=db.students.find(x=>x.id===id);if(!s)return;$('studentId').value=id;$('studentCode').value=s.code;$('studentName').value=s.name;$('studentArea').value=s.area||'';updateStudentGroups(s.groupCode||'');$('studentClass').value=s.className;$('studentSex').value=s.sex;$('studentPhone').value=s.phone;$('studentBirthDate').value=s.birthDate||'';$('studentEnrollmentYear').value=s.enrollmentYear||new Date().getFullYear();$('studentStatus').value=s.status;$('studentFormTitle').textContent='Editar estudante'}$('studentFormPanel').classList.remove('hidden')}
-function renderStudents(){if(!$('studentsTable'))return;let q=($('studentSearch')?.value||'').toLowerCase(),cl=$('studentClassFilter')?.value||'';let arr=db.students.filter(s=>(!cl||s.className===cl)&&[s.code,s.name,s.area,s.groupCode,s.className].join(' ').toLowerCase().includes(q));$('studentsTable').innerHTML=arr.length?arr.map(s=>`<tr><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.area||'—')}</td><td>${esc(s.groupCode||'—')}</td><td>${esc(s.className)}</td><td>${esc(s.phone)}</td><td><span class="pill ${s.status==='Activo'?'pass':'neutral'}">${esc(s.status)}</span></td><td class="actions no-print"><button class="small secondary" onclick="openStudentForm('${s.id}')">Editar</button> <button class="small danger" onclick="deleteItem('students','${s.id}')">Apagar</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">Nenhum estudante encontrado.</td></tr>';fillClassFilters()}
+function openStudentForm(id=''){if(currentUser?.role!=='Direcção'){alert('Apenas a Direcção pode cadastrar estudantes.');return}$('studentForm').reset();$('studentId').value='';$('studentEnrollmentYear').value=new Date().getFullYear();updateStudentGroups();$('studentFormTitle').textContent='Novo estudante';if(id){let s=db.students.find(x=>x.id===id);if(!s)return;$('studentId').value=id;$('studentCode').value=s.code;$('studentName').value=s.name;$('studentArea').value=s.area||'';updateStudentGroups(s.groupCode||'');$('studentClass').value=s.className;$('studentSex').value=s.sex;$('studentPhone').value=s.phone;$('studentBirthDate').value=s.birthDate||'';$('studentEnrollmentYear').value=s.enrollmentYear||new Date().getFullYear();const statusMap={
+ 'activo':'Activo',
+ 'desistente':'Desistente',
+ 'transferido':'Transferido',
+ 'arquivado':'Arquivado'
+};
+$('studentStatus').value=statusMap[(s.status||'Activo').toLowerCase()]||'Activo';$('studentFormTitle').textContent='Editar estudante'}$('studentFormPanel').classList.remove('hidden')}
+
+function renderAccounts(){
+ const table=$('accountsTable');
+ if(!table)return;
+
+ const profiles=db.accountProfiles||[];
+
+ const canManage=currentUser?.rawRole==='direcao';
+
+ const roleNames={
+  direcao:'Direcção',
+  tutor:'Tutor',
+  estudante:'Estudante',
+  director_escola:'Director da Escola',
+  director_pedagogico:'Director Pedagógico'
+ };
+
+ const rows=profiles.map(p=>{
+  let link='—';
+  let status='Activo';
+
+  if(p.role==='tutor'){
+   const tutor=db.tutors.find(t=>t.profileId===p.id);
+   if(tutor){
+    link=tutor.code+' — '+tutor.name;
+    status=tutor.active===false?'Desactivado':'Activo';
+   }
+  }
+
+  if(p.role==='estudante'){
+   const student=db.students.find(s=>s.profileId===p.id);
+   if(student){
+    link=student.code+' — '+student.name;
+    status=student.status||'Activo';
+   }
+  }
+
+  return `
+   <tr>
+    <td>${esc(p.email||'—')}</td>
+    <td>${esc(p.full_name||'—')}</td>
+    <td>${esc(roleNames[p.role]||p.role||'—')}</td>
+    <td>${esc(link)}</td>
+    <td>
+     <span class="pill ${status==='Activo'?'pass':'neutral'}">
+      ${esc(status)}
+     </span>
+    </td>
+   </tr>
+  `;
+ });
+
+ table.innerHTML=rows.length
+  ?rows.join('')
+  :'<tr><td colspan="5" class="empty">Nenhuma conta encontrada.</td></tr>';
+}
+function renderStudents(){
+ if(!$('studentsTable'))return;
+
+ let q=($('studentSearch')?.value||'').toLowerCase();
+ let cl=$('studentClassFilter')?.value||'';
+
+ let arr=db.students.filter(s=>
+  (!cl||s.className===cl)&&
+  [s.code,s.name,s.area,s.groupCode,s.className]
+   .join(' ').toLowerCase().includes(q)
+ );
+
+ const canManage=currentUser?.rawRole==='direcao';
+
+ $('studentsTable').innerHTML=arr.length
+  ?arr.map(s=>{
+   const status=(s.status||'Activo').toLowerCase();
+   const statusClass=
+    status==='activo'?'pass':
+    status==='arquivado'?'danger':
+    'neutral';
+
+   return `
+    <tr>
+     <td>${esc(s.code)}</td>
+     <td>${esc(s.name)}</td>
+     <td>${esc(s.area||'—')}</td>
+     <td>${esc(s.groupCode||'—')}</td>
+     <td>${esc(s.className)}</td>
+     <td>${esc(s.phone)}</td>
+     <td>
+      <span class="pill ${statusClass}">
+       ${esc(s.status||'Activo')}
+      </span>
+     </td>
+     <td class="actions no-print">
+      ${canManage?`
+       <button class="small secondary"
+        onclick="openStudentForm('${s.id}')">Editar</button>
+      `:'Consulta'}
+     </td>
+    </tr>
+   `;
+  }).join('')
+  :'<tr><td colspan="8" class="empty">Nenhum estudante encontrado.</td></tr>';
+
+ fillClassFilters();
+}
+
 function fillClassFilters(){let ids=['studentClassFilter','reportClass'];ids.forEach(id=>{let el=$(id);if(!el)return;let old=el.value,classes=[...new Set(db.students.map(s=>s.className).filter(Boolean))].sort();el.innerHTML='<option value="">Todas as turmas</option>'+classes.map(c=>`<option>${esc(c)}</option>`).join('');el.value=classes.includes(old)?old:''});let subject=$('reportSubject');if(subject){let old=subject.value;subject.innerHTML='<option value="">Todas as disciplinas</option>'+db.subjects.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');subject.value=db.subjects.some(x=>x.id===old)?old:''}}
 // O cadastro real de estudantes é tratado na Fase 2, directamente no Supabase.
-function openTutorForm(id=''){ $('tutorForm').reset();$('tutorId').value='';$('tutorFormTitle').textContent='Novo tutor';fillSubjectSelects();if(id){let t=db.tutors.find(x=>x.id===id);if(!t)return;$('tutorId').value=id;$('tutorCode').value=t.code;$('tutorName').value=t.name;$('tutorSubject').value=t.subjectId;$('tutorPhone').value=t.phone;$('tutorFormTitle').textContent='Editar tutor'}$('tutorFormPanel').classList.remove('hidden')}
-function renderTutors(){if(!$('tutorsTable'))return;let q=($('tutorSearch')?.value||'').toLowerCase();let arr=db.tutors.filter(t=>(t.name+' '+t.code+' '+(t.subjectIds||[]).map(id=>db.subjects.find(s=>s.id===id)?.name||'').join(' ')).toLowerCase().includes(q));$('tutorsTable').innerHTML=arr.length?arr.map(t=>{const lines=(t.assignments||[]).filter(a=>{const sub=db.subjects.find(s=>s.id===a.subjectId);return sub&&((a.groupCode==='ALL'?['A1','A2','B1','B2']:[a.groupCode]).some(g=>subjectBelongsToGroup(sub.name,g)));}).map(a=>{const sub=db.subjects.find(s=>s.id===a.subjectId)?.name||'';const groups=a.groupCode==='ALL'?['A1','A2','B1','B2'].filter(g=>subjectBelongsToGroup(sub,g)).join(', '):a.groupCode;return sub+' ('+groups+')'});return `<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${esc(lines.join('; ')||'Sem atribuição')}</td><td>${esc(t.phone)}</td><td class="no-print"><button class="small secondary" onclick="openTutorForm('${t.id}')">Editar</button> <button class="small danger" onclick="deleteItem('tutors','${t.id}')">Apagar</button></td></tr>`}).join(''):'<tr><td colspan="5" class="empty">Nenhum tutor registado.</td></tr>'}
-$('tutorForm').addEventListener('submit',e=>{e.preventDefault();let id=$('tutorId').value,obj={id:id||uid(),code:$('tutorCode').value.trim(),name:$('tutorName').value.trim(),subjectId:$('tutorSubject').value,phone:$('tutorPhone').value.trim()};if(id)db.tutors[db.tutors.findIndex(t=>t.id===id)]=obj;else db.tutors.push(obj);log('Tutor guardado: '+obj.name);save();closeForm('tutorFormPanel');renderAll()});
-function openSubjectForm(id=''){ $('subjectForm').reset();$('subjectId').value='';$('subjectModules').innerHTML=Array.from({length:9},(_,i)=>`<option>${i+1}</option>`).join('');fillSubjectSelects();$('subjectFormTitle').textContent='Nova disciplina';if(id){let s=db.subjects.find(x=>x.id===id);$('subjectId').value=id;$('subjectName').value=s.name;$('subjectTutor').value=s.tutorId;$('subjectModules').value=s.modules;$('subjectFormTitle').textContent='Editar disciplina'}$('subjectFormPanel').classList.remove('hidden')}
-function renderSubjects(){if(!$('subjectsTable'))return;let q=($('subjectSearch')?.value||'').toLowerCase();let arr=db.subjects.filter(s=>s.name.toLowerCase().includes(q));$('subjectsTable').innerHTML=arr.length?arr.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(db.tutors.filter(t=>(t.subjectIds||[]).includes(s.id)).map(t=>t.name).join(', ')||'—')}</td><td>${s.modules}</td><td class="no-print"><button class="small secondary" onclick="openSubjectForm('${s.id}')">Editar</button> <button class="small danger" onclick="deleteItem('subjects','${s.id}')">Apagar</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">Nenhuma disciplina encontrada.</td></tr>'}
-$('subjectForm').addEventListener('submit',e=>{e.preventDefault();let id=$('subjectId').value,obj={id:id||uid(),name:$('subjectName').value.trim(),tutorId:$('subjectTutor').value,modules:+$('subjectModules').value};if(db.subjects.some(s=>s.name.toLowerCase()===obj.name.toLowerCase()&&s.id!==id)){alert('Disciplina já cadastrada.');return}if(id)db.subjects[db.subjects.findIndex(s=>s.id===id)]=obj;else db.subjects.push(obj);log('Disciplina guardada: '+obj.name);save();closeForm('subjectFormPanel');renderAll()});
+
+function openTutorForm(id=''){
+ if(currentUser?.role!=='Direcção'){
+  alert('Apenas a Direcção pode cadastrar ou editar tutores.');
+  return;
+ }
+
+ $('tutorForm').reset();
+ $('tutorId').value='';
+ $('tutorActive').value='true';
+ $('tutorFormTitle').textContent='Novo tutor';
+
+ if(id){
+  let t=db.tutors.find(x=>x.id===id);
+  if(!t)return;
+
+  $('tutorId').value=id;
+  $('tutorCode').value=t.code||'';
+  $('tutorName').value=t.name||'';
+  $('tutorPhone').value=t.phone||'';
+  $('tutorActive').value=t.active===false?'false':'true';
+  $('tutorFormTitle').textContent='Editar tutor';
+ }
+
+ renderTutorAssignmentGrid(id?db.tutors.find(x=>x.id===id):null);
+ $('tutorFormPanel').classList.remove('hidden');
+}
+
+
+function renderTutors(){
+ if(!$('tutorsTable'))return;
+
+ let q=($('tutorSearch')?.value||'').toLowerCase();
+
+ let arr=db.tutors.filter(t=>
+  (t.name+' '+t.code+' '+(t.subjectIds||[])
+   .map(id=>db.subjects.find(s=>s.id===id)?.name||'')
+   .join(' ')).toLowerCase().includes(q)
+ );
+
+ const canManage=currentUser?.rawRole==='direcao';
+
+ $('tutorsTable').innerHTML=arr.length
+  ?arr.map(t=>{
+   const lines=(t.assignments||[])
+    .filter(a=>{
+     const sub=db.subjects.find(s=>s.id===a.subjectId);
+     return sub&&(
+      (a.groupCode==='ALL'?['A1','A2','B1','B2']:[a.groupCode])
+       .some(g=>subjectBelongsToGroup(sub.name,g))
+     );
+    })
+    .map(a=>{
+     const sub=db.subjects.find(s=>s.id===a.subjectId)?.name||'';
+     const groups=a.groupCode==='ALL'
+      ?['A1','A2','B1','B2']
+       .filter(g=>subjectBelongsToGroup(sub,g)).join(', ')
+      :a.groupCode;
+     return sub+' ('+groups+')';
+    });
+
+   const active=t.active!==false;
+
+   return `
+    <tr>
+     <td>${esc(t.code)}</td>
+     <td>${esc(t.name)}</td>
+     <td>${esc(lines.join('; ')||'Sem atribuição')}</td>
+     <td>${esc(t.phone)}</td>
+     <td>
+      <span class="pill ${active?'pass':'neutral'}">
+       ${active?'Activo':'Desactivado'}
+      </span>
+     </td>
+     <td class="no-print">
+      ${canManage?`
+       <button class="small secondary"
+        onclick="openTutorForm('${t.id}')">Editar</button>
+       <button class="small ${active?'danger':'secondary'}"
+        onclick="deleteItem('tutors','${t.id}')">
+        ${active?'Desactivar':'Reactivar'}
+       </button>
+      `:'Consulta'}
+     </td>
+    </tr>
+   `;
+  }).join('')
+  :'<tr><td colspan="6" class="empty">Nenhum tutor registado.</td></tr>';
+}
+
+function renderSubjects(){
+ if(!$('subjectsTable'))return;
+
+ let q=($('subjectSearch')?.value||'').toLowerCase();
+
+ let arr=db.subjects.filter(s=>
+  (s.name||'').toLowerCase().includes(q)||
+  (s.code||'').toLowerCase().includes(q)
+ );
+
+ const canManage=currentUser?.rawRole==='direcao';
+
+ $('subjectsTable').innerHTML=arr.length
+  ?arr.map(s=>`
+   <tr>
+    <td>${esc(s.code||'—')}</td>
+    <td>${esc(s.name)}</td>
+    <td>${esc(
+     db.tutors
+      .filter(t=>(t.subjectIds||[]).includes(s.id))
+      .map(t=>t.name).join(', ')||'—'
+    )}</td>
+    <td>${s.modules}</td>
+    <td>
+     <span class="status ${s.active===false?'inactive':'active'}">
+      ${s.active===false?'Desactivada':'Activa'}
+     </span>
+    </td>
+    <td class="no-print">
+     ${canManage?`
+      <button class="small secondary"
+       onclick="openSubjectForm('${s.id}')">Editar</button>
+      <button class="small ${s.active===false?'success':'danger'}"
+       onclick="deleteItem('subjects','${s.id}')">
+       ${s.active===false?'Reactivar':'Desactivar'}
+      </button>
+     `:'Consulta'}
+    </td>
+   </tr>
+  `).join('')
+  :'<tr><td colspan="6" class="empty">Nenhuma disciplina encontrada.</td></tr>';
+}
 function permittedSubjects(groupCode=''){if(currentUser?.role!=='Tutor')return db.subjects;let tutor=db.tutors.find(t=>t.profileId===currentUser.id||t.id===currentUser.link);return db.subjects.filter(s=>tutor&&(tutor.assignments||[]).some(a=>a.subjectId===s.id&&(a.groupCode==='ALL'||(groupCode&&a.groupCode===groupCode)||(!groupCode&&a.groupCode))))}
-function fillSubjectSelects(){['tutorSubject','gradeSubject','gradeSubjectFilter','subjectTutor'].forEach(id=>{let el=$(id);if(!el)return;let old=el.multiple?[...el.selectedOptions].map(o=>o.value):[el.value];let source=(id==='gradeSubject'||id==='gradeSubjectFilter')?permittedSubjects():db.subjects;let html=source.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');el.innerHTML=(id==='gradeSubjectFilter'||id==='subjectTutor'?'<option value="">'+(id==='subjectTutor'?'Sem atribuição':'Todas as disciplinas')+'</option>':'')+html;if(el.multiple){[...el.options].forEach(o=>o.selected=old.includes(o.value));}else{el.value=old.find(v=>[...el.options].some(o=>o.value===v))||((id==='gradeSubjectFilter'||id==='subjectTutor')?'':(source[0]?.id||''));}})}
-function populateSelects(){fillSubjectSelects();let studentOpts=db.students.map(s=>`<option value="${s.id}">${esc(s.code)} — ${esc(s.name)}</option>`).join('');['gradeStudent','boletimStudent'].forEach(id=>{let el=$(id);if(!el)return;let old=el.value;el.innerHTML='<option value="">Seleccione...</option>'+studentOpts;el.value=old});updateGradeModules()}
-function updateGradeSubjectsForStudent(){const student=db.students.find(s=>s.id===$('gradeStudent').value);const allowed=student?curriculumSubjects(student):permittedSubjects();const permitted=permittedSubjects(student?.groupCode||'');const list=currentUser?.role==='Tutor'?allowed.filter(s=>permitted.some(p=>p.id===s.id)):allowed;const el=$('gradeSubject'),old=el.value;el.innerHTML=list.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');el.value=list.some(s=>s.id===old)?old:(list[0]?.id||'');updateGradeModules();}
+function populateSelects(){
+ fillSubjectSelects();
+ let studentOpts=db.students.map(s=>`<option value="${s.id}">${esc(s.code)} — ${esc(s.name)}</option>`).join('');
+ ['gradeStudent','boletimStudent'].forEach(id=>{
+  let el=$(id);
+  if(!el)return;
+  let old=el.value;
+  el.innerHTML='<option value="">Seleccione...</option>'+studentOpts;
+  el.value=old
+ });
+ updateGradeModules()
+}
+function updateGradeSubjectsForStudent(){
+ const student=db.students.find(s=>s.id===$('gradeStudent').value);
+
+ if(currentUser?.role==='Tutor'){
+  const tutor=db.tutors.find(t=>t.profileId===currentUser.id);
+
+  if(!tutor||tutor.active===false){
+   $('gradeSubject').innerHTML='';
+   $('gradeModule').innerHTML='';
+   alert('A sua conta de tutor está desactivada. Contacte a Direcção.');
+   return;
+  }
+ }
+
+ const allowed=student?curriculumSubjects(student):permittedSubjects();
+ const permitted=permittedSubjects(student?.groupCode||'');
+
+ const list=currentUser?.role==='Tutor'
+  ?allowed.filter(s=>permitted.some(p=>p.id===s.id))
+  :allowed;
+
+ const el=$('gradeSubject');
+ const old=el.value;
+
+ el.innerHTML=list.map(s=>
+  `<option value="${s.id}">${esc(s.name)}</option>`
+ ).join('');
+
+ el.value=list.some(s=>s.id===old)?old:(list[0]?.id||'');
+
+ updateGradeModules();
+}
 function updateGradeModules(selected=''){const subject=db.subjects.find(x=>x.id===$('gradeSubject').value);const count=Math.max(1,Math.min(9,Number(subject?.modules)||9));const valid=db.modules.filter(m=>Number(m.module_number)>=1&&Number(m.module_number)<=count).sort((a,b)=>a.module_number-b.module_number);$('gradeModule').innerHTML=valid.map(m=>`<option value="${m.id}">Módulo ${m.module_number}</option>`).join('');if(selected&&valid.some(m=>m.id===selected))$('gradeModule').value=selected;}
 $('gradeStudent').addEventListener('change',updateGradeSubjectsForStudent);
 $('gradeSubject').addEventListener('change',()=>updateGradeModules());
 async function saveGradeToCloud(e){
  e.preventDefault();e.stopImmediatePropagation();
- if(!['Direcção','Tutor'].includes(currentUser?.role)){alert('Apenas a Direcção e os tutores podem lançar notas.');return;}
+ if(currentUser.role==='Tutor'){
+ const tutor=db.tutors.find(t=>t.profileId===currentUser.id);
+
+ if(!tutor||tutor.active===false){
+  alert('A sua conta de tutor está desactivada. Contacte a Direcção.');
+  return;
+ }
+}
  const studentId=$('gradeStudent').value,subjectId=$('gradeSubject').value,moduleId=$('gradeModule').value;
+ const selectedSubject=db.subjects.find(s=>s.id===subjectId);
+
+if(!selectedSubject||selectedSubject.active===false){
+ alert('Esta disciplina está desactivada. Não é possível lançar ou actualizar notas.');
+ return;
+}
  const value=Number($('gradeValue').value);
  if(!studentId||!subjectId||!moduleId||$('gradeValue').value===''){alert('Preencha todos os campos do lançamento.');return;}
  const selectedStudent=db.students.find(st=>st.id===studentId);if(!selectedStudent||!curriculumSubjects(selectedStudent).some(sub=>sub.id===subjectId)){alert('A disciplina seleccionada não pertence ao grupo curricular deste estudante.');return;}
@@ -390,9 +1138,32 @@ async function saveGradeToCloud(e){
  }finally{btn.disabled=false;btn.textContent='Guardar nota';}
 }
 function editGrade(id){
- const g=db.grades.find(x=>x.id===id);if(!g)return;
- if(currentUser?.role==='Tutor'&&g.enteredBy!==currentUser.id){alert('Só pode corrigir as notas que lançou. Para outra correcção, contacte a Direcção.');return;}
- navigate('grades');$('gradeStudent').value=g.studentId;updateGradeSubjectsForStudent();$('gradeSubject').value=g.subjectId;updateGradeModules(g.moduleId);$('gradeModule').value=g.moduleId;$('gradeValue').value=g.value;
+ const role=currentUser?.role;
+
+ // Apenas Direcção e Tutor podem corrigir notas.
+ if(!['Direcção','Tutor'].includes(role)){
+  alert('Não tem permissão para alterar notas. O seu acesso é apenas de consulta.');
+  return;
+ }
+
+ const g=db.grades.find(x=>x.id===id);
+ if(!g)return;
+
+ // O tutor só pode corrigir as notas que lançou.
+ if(role==='Tutor'&&g.enteredBy!==currentUser.id){
+  alert('Só pode corrigir as notas que lançou. Para outra correcção, contacte a Direcção.');
+  return;
+ }
+
+ navigate('grades');
+
+ $('gradeStudent').value=g.studentId;
+ updateGradeSubjectsForStudent();
+ $('gradeSubject').value=g.subjectId;
+ updateGradeModules(g.moduleId);
+ $('gradeModule').value=g.moduleId;
+ $('gradeValue').value=g.value;
+
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderGrades(){if(!$('gradesTable'))return;let q=($('gradeSearch')?.value||'').toLowerCase(),sf=$('gradeSubjectFilter')?.value||'';let arr=db.grades.filter(g=>(currentUser?.role!=='Tutor'||permittedSubjects(db.students.find(st=>st.id===g.studentId)?.groupCode||'').some(x=>x.id===g.subjectId))&&(!sf||g.subjectId===sf)&&(db.students.find(s=>s.id===g.studentId)?.name||'').toLowerCase().includes(q));$('gradesTable').innerHTML=arr.length?arr.map(g=>{let s=db.students.find(x=>x.id===g.studentId),sub=db.subjects.find(x=>x.id===g.subjectId);let canEdit=currentUser?.role==='Direcção'||(currentUser?.role==='Tutor'&&g.enteredBy===currentUser.id);let actions=canEdit?`<button class="small secondary" onclick="editGrade('${g.id}')">Corrigir</button>`:'';if(currentUser?.role==='Direcção')actions+=` <button class="small danger" onclick="deleteGrade('${g.id}')">Apagar</button>`;return `<tr><td>${esc(s?.name||'Estudante removido')}</td><td>${esc(sub?.name||'Disciplina removida')}</td><td>Módulo ${g.module}</td><td><b>${g.value.toFixed(1)}</b></td><td><span class="pill ${g.value>=10?'pass':'fail'}">${g.value>=10?'Aprovado':'Reprovado'}</span></td><td class="no-print">${actions||'—'}</td></tr>`}).join(''):'<tr><td colspan="6" class="empty">Nenhuma nota registada.</td></tr>'}
@@ -491,16 +1262,41 @@ function printBoletim(){
  setTimeout(cleanup,1500);
 }
 function renderDashboard(){if(!$('moduleCards'))return;$('schoolYearLabel').textContent='Ano lectivo '+db.settings.schoolYear;$('moduleCards').innerHTML=MODULES.map((m,i)=>`<div class="module"><strong>${m}</strong><p>Estrutura de avaliação modular · ${i+1}º módulo</p></div>`).join('');$('recentBox').innerHTML=db.logs.length?db.logs.slice(0,6).map(l=>`<div style="padding:8px 0;border-bottom:1px solid #edf0f4"><b>${esc(l.msg)}</b><div class="muted" style="font-size:11px">${esc(l.date)}</div></div>`).join(''):'Ainda não existem actividades registadas.'}
-function renderAccounts(){
- if(!$('accountsTable'))return;
- const rows=(db.accountProfiles||[]).map(p=>{
-  const st=db.students.find(x=>x.profileId===p.id),tu=db.tutors.find(x=>x.profileId===p.id);
-  const role=p.role==='direcao'?'Direcção':p.role==='tutor'?'Tutor':p.role==='estudante'?'Estudante':p.role;
-  const link=st?`Estudante · ${st.code}`:tu?`Tutor · ${tu.code}`:'—';
-  return `<tr><td>${p.id===currentUser?.id?'Sessão actual':'Conta registada'}</td><td>${esc(p.full_name||'—')}</td><td>${esc(role)}</td><td>${esc(link)}</td><td><span class="pill pass">Perfil activo</span></td></tr>`;
- }).join('');
- $('accountsTable').innerHTML=rows||'<tr><td colspan="5" class="empty">Nenhuma conta encontrada.</td></tr>';
+
+function navigate(page){
+ const role=currentUser?.rawRole;
+
+ if(role==='estudante'&&page!=='boletim'){
+  page='boletim';
+ }
+
+ if(
+  (role==='director_escola'||role==='director_pedagogico')&&
+  page==='accounts'
+ ){
+  alert('Não tem permissão para gerir contas de utilizadores.');
+  page='dashboard';
+ }
+
+ document.querySelectorAll('.page').forEach(x=>
+  x.classList.add('hidden')
+ );
+
+ $('page-'+page).classList.remove('hidden');
+
+ document.querySelectorAll('.nav button').forEach(b=>
+  b.classList.toggle('active',b.dataset.page===page)
+ );
+
+ $('topTitle').textContent=
+  document.querySelector(`[data-page="${page}"] span`)?.textContent||
+  'Boletim individual';
+
+ renderAll();
+
+ if(page==='boletim')renderBoletim();
 }
+
 function populateAccountLinks(){
  const type=$('accountRole')?.value||'tutor',el=$('accountLink');if(!el)return;
  const allRecords=type==='tutor'?db.tutors:db.students;
@@ -613,25 +1409,35 @@ $('adminResetPasswordForm').addEventListener('submit',async e=>{
  }finally{btn.disabled=false;btn.textContent='Redefinir palavra-passe';}
 });
 
-function deleteItem(collection,id){if(!confirm('Tem a certeza de que pretende apagar este registo?'))return;if(collection==='students')db.grades=db.grades.filter(g=>g.studentId!==id);if(collection==='subjects')db.grades=db.grades.filter(g=>g.subjectId!==id);db[collection]=db[collection].filter(x=>x.id!==id);log('Registo removido: '+collection);save();renderAll()}
-function saveSettings(){db.settings.schoolName=$('schoolName').value.trim();db.settings.schoolYear=$('schoolYear').value.trim();db.settings.schoolLocation=$('schoolLocation').value.trim();save();renderAll();alert('Definições guardadas.')}
-function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup_PESD2_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
-function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.students||!x.users||!x.subjects||!x.grades)throw Error();if(confirm('A importação substituirá os dados actuais. Continuar?')){db=x;save();renderAll();alert('Cópia restaurada com sucesso.')}}catch(err){alert('Ficheiro inválido ou incompatível.')}e.target.value=''};r.readAsText(f)}
-function resetData(){if(!confirm('Esta operação elimina os dados actuais e repõe a conta inicial. Continuar?'))return;db=initialDB();save();renderAll();alert('Dados repostos. Utilize admin / PESD2026!.')}
-function exportCSV(){
- const subjects=orderSubjects(db.subjects);
- const lines=[['Código','Estudante','Turma',...subjects.map(x=>`Média — ${x.name}`),'Disciplinas avaliadas','Média global','Situação']];
- db.students.forEach(st=>{
-   const vals=subjects.map(sub=>studentSubjectAverage(st.id,sub.id));
-   const assessed=vals.filter(v=>v!==null);
-   const rawGlobal=average(assessed);
-   const global=rawGlobal===null?null:Math.round(rawGlobal);
-   lines.push([st.code,st.name,st.className,...vals.map(v=>v===null?'':String(Math.round(v))),assessed.length,global===null?'0':String(global),global===null?'Sem avaliação':global>=10?'Aprovado':'Reprovado']);
- });
- const csv='\\ufeff'+lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='Pauta_Geral_PESD2_Detalhada.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+function deleteItem(collection,id){
+
+ if(currentUser?.role!=='Direcção'){
+  alert('Apenas a Direcção pode eliminar registos.');
+  return;
+ }
+
+ if(!['students','tutors','subjects'].includes(collection)){
+  alert('Tipo de registo não permitido.');
+  return;
+ }
+
+ if(!confirm('Tem a certeza de que pretende apagar este registo?')){
+  return;
+ }
+
+ if(collection==='students'){
+  db.grades=db.grades.filter(g=>g.studentId!==id);
+ }
+
+ if(collection==='subjects'){
+  db.grades=db.grades.filter(g=>g.subjectId!==id);
+ }
+
+ db[collection]=db[collection].filter(x=>x.id!==id);
+
+ log('Registo removido: '+collection);
+ save();
+ renderAll();
 }
 function loadSettingsUI(){if(!$('schoolName'))return;$('schoolName').value=db.settings.schoolName;$('schoolYear').value=db.settings.schoolYear;$('schoolLocation').value=db.settings.schoolLocation}
 // Fase 4: cadastro de estudantes, tutores e criação de contas via Edge Function. Notas e disciplinas continuam bloqueadas.
@@ -645,7 +1451,7 @@ async function saveStudentToCloud(e){
  if(!['Letras','Ciências'].includes(area)){alert('Seleccione a área do estudante.');return}
  const validGroups=area==='Letras'?['A1','A2']:['B1','B2'];if(!validGroups.includes(groupCode)){alert('Seleccione um grupo válido para a área escolhida.');return}
  if(!Number.isInteger(enrollmentYear)||enrollmentYear<2000||enrollmentYear>2100){alert('Indique um ano de matrícula válido.');return}
- if(!['Activo','Desistente','Transferido'].includes(status)){alert('Estado do estudante inválido.');return}
+ if(!['Activo','Desistente','Transferido','Arquivado'].includes(status)){alert('Estado do estudante inválido.');return}
  const duplicate=db.students.find(st=>st.code.toLocaleLowerCase()===code.toLocaleLowerCase()&&st.id!==id);
  if(duplicate){alert('Já existe um estudante com esse código.');return}
  const payload={student_code:code,full_name:name,area,group_code:groupCode,sex:sex||null,birth_date:birthDate,class_name:className||null,enrollment_year:enrollmentYear,status,phone:phone||null};
@@ -805,7 +1611,6 @@ async function importStudentsExcel() {
 }
 
 $('studentForm').addEventListener('submit',saveStudentToCloud,true);
-const subjectFormBlocked=$('subjectForm');if(subjectFormBlocked)subjectFormBlocked.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();alert('A gestão de disciplinas continua bloqueada nesta fase.');},true);
 $('gradeForm').addEventListener('submit',saveGradeToCloud,true);
 function normalizeCurriculumSubject(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('pt');}
 function subjectBelongsToGroup(subjectName,groupCode){const names=CURRICULUM[groupCode]||[];const target=normalizeCurriculumSubject(subjectName);return names.some(name=>normalizeCurriculumSubject(name)===target);}
@@ -830,6 +1635,7 @@ async function saveTutorToCloud(e){
  e.preventDefault();e.stopImmediatePropagation();
  if(currentUser?.role!=='Direcção'){alert('Apenas a Direcção pode cadastrar ou editar tutores.');return;}
  const id=$('tutorId').value.trim(),code=$('tutorCode').value.trim(),name=$('tutorName').value.trim(),phone=$('tutorPhone').value.trim();
+const active=$('tutorActive').value==='true';
  const assignments=[...document.querySelectorAll('.tutor-group-assignment:checked')].map(el=>({subject_id:el.dataset.subject,group_code:el.dataset.group}));
  if(!code||!name){alert('Preencha o código e o nome completo do tutor.');return;}
  if(assignments.some(a=>{const subject=db.subjects.find(x=>x.id===a.subject_id);return !subject||!['A1','A2','B1','B2'].includes(a.group_code)||!subjectBelongsToGroup(subject.name,a.group_code);})){alert('Existe uma atribuição incompatível com a matriz curricular. Verifique as disciplinas e os grupos seleccionados.');return;}
@@ -837,7 +1643,7 @@ async function saveTutorToCloud(e){
  if(duplicate){alert('Já existe um tutor com esse código.');return;}
  const submit=$('tutorForm').querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='A guardar…';let tutorId=id;
  try{
-  const payload={employee_code:code,full_name:name,phone:phone||null,active:true};let result;
+  const payload={employee_code:code,full_name:name,phone:phone||null,active};let result;
   if(id)result=await supabaseClient.from('tutors').update(payload).eq('id',id).select('id').single();
   else result=await supabaseClient.from('tutors').insert({...payload,profile_id:null}).select('id').single();
   if(result.error)throw result.error;tutorId=result.data.id;
@@ -854,23 +1660,248 @@ async function saveTutorToCloud(e){
  }finally{submit.disabled=false;submit.textContent='Guardar tutor';}
 }
 $('tutorForm').addEventListener('submit',saveTutorToCloud,true);
-async function deleteItem(collection,id){
- if(collection!=='tutors'){alert('A eliminação de estudantes, disciplinas e notas continua bloqueada nesta fase.');return;}
- if(currentUser?.role!=='Direcção'){alert('Apenas a Direcção pode remover tutores.');return;}
- const tutor=db.tutors.find(t=>t.id===id);if(!tutor)return;
- if(!confirm('Pretende remover o tutor '+tutor.name+' e as respectivas atribuições de disciplinas? Esta acção não cria nem apaga contas de autenticação.'))return;
+ async function saveSubjectToCloud(e){
+ e.preventDefault();
+ e.stopImmediatePropagation();
+
+ if(currentUser?.role!=='Direcção'){
+  alert('Apenas a Direcção pode cadastrar ou editar disciplinas.');
+  return;
+ }
+
+ const id=$('subjectId').value.trim();
+ const name=$('subjectName').value.trim();
+ const code=$('subjectCode').value.trim().toUpperCase();
+ const modules=Number($('subjectModules').value);
+ const active=$('subjectActive').value==='true';
+ const tutorId=$('subjectTutor').value;
+
+ if(!name||!code){
+  alert('Preencha o nome e o código da disciplina.');
+  return;
+ }
+
+ if(!/^[A-Z0-9_-]{2,10}$/.test(code)){
+  alert('O código deve ter entre 2 e 10 caracteres: letras, números, hífen ou sublinhado.');
+  return;
+ }
+
+ if(!Number.isInteger(modules)||modules<1||modules>9){
+  alert('O número de módulos deve estar entre 1 e 9.');
+  return;
+ }
+
+ const duplicate=db.subjects.find(s=>
+  (s.code||'').toUpperCase()===code&&s.id!==id
+ );
+
+ if(duplicate){
+  alert('Já existe uma disciplina com este código.');
+  return;
+ }
+
+ const submit=$('subjectForm').querySelector('button[type="submit"]');
+ submit.disabled=true;
+ submit.textContent='A guardar…';
+
  try{
-  const a=await supabaseClient.from('tutor_subjects').delete().eq('tutor_id',id);if(a.error)throw a.error;
-  const r=await supabaseClient.from('tutors').delete().eq('id',id);if(r.error)throw r.error;
-  await loadCloudData();renderAll();alert('Tutor removido com sucesso do Supabase.');
+  const payload={
+   name,
+   code,
+   module_count:modules,
+   active
+  };
+
+  let result;
+
+  if(id){
+   result=await supabaseClient
+    .from('subjects')
+    .update(payload)
+    .eq('id',id)
+    .select('id')
+    .single();
+  }else{
+   result=await supabaseClient
+    .from('subjects')
+    .insert(payload)
+    .select('id')
+    .single();
+  }
+
+  if(result.error)throw result.error;
+
+  const subjectId=result.data.id;
+
+  if(tutorId){
+   const tutor=db.tutors.find(t=>t.id===tutorId);
+
+   if(!tutor||tutor.active===false){
+    throw new Error('O tutor seleccionado não está activo.');
+   }
+
+   const existing=(db.tutors
+    .find(t=>t.id===tutorId)?.assignments||[])
+    .filter(a=>a.subjectId===subjectId);
+
+   if(existing.length===0){
+    const groups=['A1','A2','B1','B2']
+     .filter(g=>subjectBelongsToGroup(name,g));
+
+    if(groups.length){
+     const up=await supabaseClient
+      .from('tutor_subjects')
+      .upsert(
+       groups.map(group=>({
+        tutor_id:tutorId,
+        subject_id:subjectId,
+        group_code:group
+       })),
+       {onConflict:'tutor_id,subject_id,group_code'}
+      );
+
+     if(up.error)throw up.error;
+    }
+   }
+  }
+
+  await loadCloudData();
+  renderAll();
+  closeForm('subjectFormPanel');
+
+  alert(id
+   ?'Disciplina actualizada com sucesso.'
+   :'Disciplina registada com sucesso.'
+  );
+
  }catch(err){
-  console.error('Erro ao remover tutor:',err);let msg=err?.message||'Erro desconhecido';
-  if(err?.code==='42501'||/row-level security|permission denied/i.test(msg))msg='Operação recusada pelas políticas de segurança do Supabase. Confirme a política tutors_admin_manage e assignments_admin_manage.';
-  alert('Não foi possível remover o tutor. '+msg);
-  try{await loadCloudData();renderAll();}catch(refreshErr){console.error(refreshErr);}
+  console.error('Erro ao guardar disciplina:',err);
+
+  let msg=err?.message||'Erro desconhecido';
+
+  if(err?.code==='23505'){
+   msg='O código da disciplina já está registado.';
+  }else if(err?.code==='42501'||/row-level security|permission denied/i.test(msg)){
+   msg='O Supabase recusou a operação pelas regras de segurança (RLS).';
+  }
+
+  alert('Não foi possível guardar a disciplina. '+msg);
+
+  try{
+   await loadCloudData();
+   renderAll();
+  }catch(refreshErr){
+   console.error(refreshErr);
+  }
+
+ }finally{
+  submit.disabled=false;
+  submit.textContent='Guardar disciplina';
  }
 }
-function openSubjectForm(){alert('A gestão de disciplinas continua bloqueada nesta fase.');}
+
+$('subjectForm').addEventListener('submit',saveSubjectToCloud,true);
+
+async function deleteItem(collection,id){
+
+ if(!['tutors','subjects'].includes(collection)){
+  alert('A eliminação permanente está bloqueada. Utilize a opção de estado.');
+  return;
+ }
+
+ if(currentUser?.role!=='Direcção'){
+  alert('Apenas a Direcção pode alterar estes estados.');
+  return;
+ }
+
+ const isTutor=collection==='tutors';
+
+ const item=isTutor
+  ?db.tutors.find(t=>t.id===id)
+  :db.subjects.find(s=>s.id===id);
+
+ if(!item)return;
+
+ const newActive=item.active===false;
+
+ const type=isTutor?'tutor':'disciplina';
+ const name=isTutor?item.name:item.name;
+
+ const message=newActive
+  ?'Pretende reactivar '+type+' '+name+'?'
+  :'Pretende desactivar '+type+' '+name+'? O histórico, as notas e as atribuições serão preservados.';
+
+ if(!confirm(message))return;
+
+ try{
+
+  const table=isTutor?'tutors':'subjects';
+
+  const {error}=await supabaseClient
+   .from(table)
+   .update({active:newActive})
+   .eq('id',id);
+
+  if(error)throw error;
+
+  await loadCloudData();
+  renderAll();
+
+  alert(newActive
+   ?'Estado actualizado: '+type+' reactivado(a) com sucesso.'
+   :'Estado actualizado: '+type+' desactivado(a). O histórico foi preservado.'
+  );
+
+ }catch(err){
+
+  console.error('Erro ao alterar estado:',err);
+
+  alert(
+   'Não foi possível alterar o estado. '+
+   (err?.message||'Verifique as políticas RLS do Supabase.')
+  );
+
+  try{
+   await loadCloudData();
+   renderAll();
+  }catch(refreshErr){
+   console.error(refreshErr);
+  }
+ }
+}
+function openSubjectForm(id=''){
+ if(currentUser?.role!=='Direcção'){
+  alert('Apenas a Direcção pode cadastrar ou editar disciplinas.');
+  return;
+ }
+
+ $('subjectForm').reset();
+ $('subjectId').value='';
+ $('subjectActive').value='true';
+
+ $('subjectModules').innerHTML=Array.from(
+  {length:9},(_,i)=>`<option>${i+1}</option>`
+ ).join('');
+
+ fillSubjectSelects();
+
+ $('subjectFormTitle').textContent='Nova disciplina';
+
+ if(id){
+  let s=db.subjects.find(x=>x.id===id);
+  if(!s)return;
+
+  $('subjectId').value=id;
+  $('subjectName').value=s.name;
+  $('subjectTutor').value=s.tutorId||'';
+  $('subjectModules').value=s.modules||9;
+  $('subjectActive').value=s.active===false?'false':'true';
+
+  $('subjectFormTitle').textContent='Editar disciplina';
+ }
+
+ $('subjectFormPanel').classList.remove('hidden');
+}
 // Abertura do formulário de contas é implementada acima e chama a Edge Function.
 function saveSettings(){alert('As definições serão ligadas à base de dados numa próxima fase.');}
 async function changePassword(e){
