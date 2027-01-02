@@ -1406,10 +1406,26 @@ $('accountForm').addEventListener('submit',async e=>{
  e.preventDefault();e.stopImmediatePropagation();
  if(currentUser?.role!=='Direcção'){alert('Apenas a Direcção pode criar contas.');return;}
  const account_type=$('accountRole').value,record_id=$('accountLink').value,email=$('accountEmail').value.trim(),password=$('accountPassword').value,full_name=$('accountName').value.trim();
- if(!record_id||!email||!full_name||password.length<8){alert('Preencha todos os campos. A palavra-passe deve ter pelo menos 8 caracteres.');return;}
+ const isDirector=[
+ 'director_escola',
+ 'director_pedagogico'
+].includes(account_type);
+
+if((!isDirector&&!record_id)||!email||!full_name||password.length<8){
+ alert('Preencha todos os campos. A palavra-passe deve ter pelo menos 8 caracteres.');
+ return;
+}
  const btn=$('createAccountBtn');btn.disabled=true;btn.textContent='A criar conta…';
  try{
-  const {data,error}=await supabaseClient.functions.invoke('gerir-contas-pesd',{body:{email,password,full_name,account_type,record_id}});
+ const {data,error}=await supabaseClient.functions.invoke('gerir-contas-pesd',{
+ body:{
+  email,
+  password,
+  full_name,
+  account_type,
+  record_id:isDirector?null:record_id
+ }
+});
   if(error){
    let detalhe=error.message||'Falha ao contactar a função gerir-contas-pesd.';
    const resposta=error.context;
