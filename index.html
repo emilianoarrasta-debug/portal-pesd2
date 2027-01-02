@@ -858,6 +858,37 @@ function renderAccounts(){
   ?rows.join('')
   :'<tr><td colspan="5" class="empty">Nenhuma conta encontrada.</td></tr>';
 }
+ function fillSubjectSelects(){
+ ['tutorSubject','gradeSubject','gradeSubjectFilter','subjectTutor'].forEach(id=>{
+  const el=$(id);
+  if(!el)return;
+
+  const old=el.multiple
+   ? [...el.selectedOptions].map(o=>o.value)
+   : [el.value];
+
+  const source=(id==='gradeSubject'||id==='gradeSubjectFilter')
+   ? permittedSubjects()
+   : db.subjects;
+
+  const html=source.map(s=>
+   `<option value="${s.id}">${esc(s.name)}</option>`
+  ).join('');
+
+  el.innerHTML=
+   (id==='subjectTutor'
+    ? '<option value="">Sem atribuição</option>'
+    : '<option value="">Seleccionar</option>')+html;
+
+  if(el.multiple){
+   [...el.options].forEach(o=>{
+    o.selected=old.includes(o.value);
+   });
+  }else if(old[0]){
+   el.value=old[0];
+  }
+ });
+}
 function renderStudents(){
  if(!$('studentsTable'))return;
 
